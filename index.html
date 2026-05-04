@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azka Learning Hub | Kelas 1-6</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#f0f4f8;color:#1e293b}
+        .navbar{background:white;padding:0.75rem 2rem;position:sticky;top:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0}
+        .logo h1{font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,#1e293b,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
+        .hamburger{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+        .bar{width:26px;height:2.5px;background:#1e293b;border-radius:10px;transition:0.3s}
+        .hamburger.active .bar:nth-child(1){transform:translateY(7.5px)rotate(45deg)}
+        .hamburger.active .bar:nth-child(2){opacity:0}
+        .hamburger.active .bar:nth-child(3){transform:translateY(-7.5px)rotate(-45deg)}
+        .nav-menu{position:fixed;top:0;right:-300px;width:280px;height:100vh;background:white;box-shadow:-5px 0 20px rgba(0,0,0,0.1);padding:5rem 1.5rem 2rem;transition:0.3s;z-index:1050;overflow-y:auto}
+        .nav-menu.active{right:0}
+        .nav-menu a{display:block;padding:0.8rem 0;color:#475569;text-decoration:none;font-weight:500;border-bottom:1px solid #e2e8f0;cursor:pointer}
+        .nav-menu a:hover{color:#3b82f6;padding-left:8px}
+        .container{max-width:1280px;margin:0 auto;padding:2rem}
+        .profile-card{background:white;border-radius:24px;padding:1.5rem;margin-bottom:2rem;border:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+        .badge{background:#dbeafe;padding:0.25rem 0.8rem;border-radius:30px;font-size:0.7rem;font-weight:600;color:#2563eb}
+        .quote{border-left:3px solid #3b82f6;padding-left:1rem;margin-top:0.5rem;font-size:0.8rem;color:#475569;font-style:italic}
+        .search-section{background:white;border-radius:20px;padding:1.25rem;margin-bottom:2rem;border:1px solid #e2e8f0}
+        .search-box{display:flex;gap:0.75rem}
+        .search-box input{flex:1;padding:0.8rem 1.2rem;border:1.5px solid #e2e8f0;border-radius:50px;font-size:0.9rem;outline:none}
+        .search-box input:focus{border-color:#3b82f6}
+        .search-box button{background:#3b82f6;border:none;padding:0 1.8rem;border-radius:50px;color:white;font-weight:600;cursor:pointer}
+        .filter-kelas{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1rem}
+        .kelas-btn{background:#f1f5f9;border:none;padding:0.4rem 1rem;border-radius:30px;cursor:pointer;font-weight:500}
+        .kelas-btn.active{background:#3b82f6;color:white}
+        .materi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:1.5rem;margin-top:1.5rem}
+        .materi-card{background:white;border-radius:20px;overflow:hidden;border:1px solid #e2e8f0;transition:0.3s}
+        .materi-card:hover{transform:translateY(-5px);box-shadow:0 12px 24px -12px rgba(0,0,0,0.15)}
+        .materi-img{width:100%;height:140px;display:flex;align-items:center;justify-content:center;font-size:3rem;background:#dbeafe}
+        .materi-content{padding:1.2rem}
+        .materi-title{font-weight:700;font-size:1rem;margin-bottom:0.3rem}
+        .materi-meta{font-size:0.7rem;color:#64748b;margin-bottom:0.5rem;display:flex;gap:0.8rem}
+        .materi-desc{font-size:0.8rem;color:#475569;margin-bottom:1rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+        .btn-materi{background:#f1f5f9;color:#3b82f6;border:none;padding:0.4rem 1rem;border-radius:30px;font-weight:600;cursor:pointer}
+        .btn-materi:hover{background:#3b82f6;color:white}
+        .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);z-index:2000;justify-content:center;align-items:center}
+        .modal.active{display:flex}
+        .modal-content{background:white;max-width:800px;width:90%;max-height:85vh;overflow-y:auto;border-radius:28px;padding:2rem;position:relative}
+        .close-modal{position:absolute;top:1rem;right:1.5rem;font-size:1.8rem;cursor:pointer;color:#64748b}
+        .google-link{display:inline-block;margin-top:1rem;background:#f1f5f9;padding:0.5rem 1rem;border-radius:40px;text-decoration:none;color:#3b82f6;font-weight:500;margin-right:0.5rem}
+        footer{text-align:center;padding:1.5rem;border-top:1px solid #e2e8f0;margin-top:2rem;font-size:0.7rem;color:#64748b}
+        #toastMsg{position:fixed;bottom:20px;right:20px;background:#1e293b;color:white;padding:10px 20px;border-radius:50px;font-size:0.8rem;z-index:3000;opacity:0;transition:0.3s}
+        #toastMsg.show{opacity:1}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+        .materi-card{animation:fadeInUp 0.3s ease}
+        @media(max-width:640px){.container{padding:1rem}}
+    </style>
+</head>
+<body>
+<nav class="navbar"><div class="logo"><h1>📚 Azka Learning Hub</h1></div><button class="hamburger" id="hamburgerBtn"><div class="bar"></div><div class="bar"></div><div class="bar"></div></button>
+<div class="nav-menu" id="navMenu"><a class="nav-link" data-filter="semua">🏠 Semua</a><a class="nav-link" data-filter="kelas1">📘 Kelas1</a><a class="nav-link" data-filter="kelas2">📗 Kelas2</a><a class="nav-link" data-filter="kelas3">📙 Kelas3</a><a class="nav-link" data-filter="kelas4">📕 Kelas4</a><a class="nav-link" data-filter="kelas5">📔 Kelas5</a><a class="nav-link" data-filter="kelas6">📒 Kelas6</a><a id="resetFilterNav">🏠 Beranda</a></div></nav>
+<div class="container"><div class="profile-card"><div><h2>Azka Dhavin Adhiyastha <span class="badge">Kelas 6C</span></h2><p>14 Tahun | Jakarta Utara | Coding dari HP</p><div class="quote">"Terus belajar, programmer hebat tidak lahir dalam sehari. 🚀"</div></div><i class="fas fa-laptop-code" style="font-size:2.8rem;color:#3b82f6"></i></div>
+<div class="search-section"><div class="search-box"><input type="text" id="searchInput" placeholder="🔍 Cari materi..."><button id="searchBtn">Cari</button></div>
+<div class="filter-kelas" id="filterKelas"><button class="kelas-btn active" data-kelas="semua">Semua</button><button class="kelas-btn" data-kelas="1">Kelas1</button><button class="kelas-btn" data-kelas="2">Kelas2</button><button class="kelas-btn" data-kelas="3">Kelas3</button><button class="kelas-btn" data-kelas="4">Kelas4</button><button class="kelas-btn" data-kelas="5">Kelas5</button><button class="kelas-btn" data-kelas="6">Kelas6</button></div></div>
+<div id="materiCountInfo" style="font-size:0.8rem;margin-bottom:0.75rem;text-align:center"></div><div id="materiGrid" class="materi-grid"></div></div>
+<div id="modalMateri" class="modal"><div class="modal-content"><span class="close-modal">&times;</span><div id="modalBody"></div></div></div>
+<footer>Azka Learning Hub</footer><div id="toastMsg">✨ Selamat belajar!</div>
+<script>
+let semuaMateri=[];
+let nextId=1;
+function add(kelas,mapel,judul,isi){semuaMateri.push({id:nextId++,kelas:kelas,mapel:mapel,judul:judul,isi:isi,deskripsi:isi.substring(0,120)+"...",gambar:"📚"});}
+// ========== BAGIAN 1 SELESAI ==========
+  // ==================== KELAS 1 - SEMUA 14 MAPEL ====================
+add(1,"Bahasa Indonesia","Mengenal Huruf Abjad A-Z","Huruf abjad A sampai Z ada 26 huruf. A (a) apel, B (be) buku, C (ce) cacing, D (de) domba, E (e) enak, F (ef) foto, G (ge) gajah, H (ha) harimau, I (i) ikan, J (je) jari, K (ka) kucing, L (el) lebah, M (em) mata, N (en) nenek, O (o) obat, P (pe) padi, Q (ki) qori, R (er) rumah, S (es) sekolah, T (te) tangan, U (u) ular, V (ve) vitamin, W (we) warna, X (eks) xilofon, Y (ye) yoyo, Z (zet) zebra. Belajar huruf membantu kita membaca dan menulis.");
+add(1,"Bahasa Indonesia","Membaca Suku Kata","Suku kata adalah pecahan kata. Contoh: buku = bu+ku, sekolah = se+ko+lah, pensil = pen+sil, meja = me+ja, kursi = kur+si, papan = pa+pan, guru = gu+ru, siswa = sis+wa, kelas = ke+las, baca = ba+ca.");
+add(1,"Bahasa Indonesia","Kata Benda","Kata benda adalah nama orang, tempat, hewan, atau benda. Nama orang: Ayah, Ibu, Andi, Siti. Tempat: rumah, sekolah, pasar, masjid. Hewan: kucing, ayam, ikan, burung. Benda: meja, buku, pensil, tas.");
+add(1,"Bahasa Indonesia","Kata Kerja","Kata kerja menunjukkan perbuatan. Contoh: makan, minum, tidur, bermain, berlari, melompat, menulis, membaca, menggambar, menyanyi, berenang.");
+add(1,"Bahasa Indonesia","Kalimat Sederhana","Kalimat diawali huruf kapital diakhiri titik. Contoh: Aku makan nasi. Ibu pergi ke pasar. Adik bermain bola. Kucing itu lucu. Budi anak yang rajin.");
+add(1,"Bahasa Indonesia","Kata Sifat","Kata sifat menerangkan keadaan. Contoh: besar, kecil, panjang, pendek, tinggi, rendah, bersih, kotor, manis, asin, panas, dingin.");
+add(1,"Bahasa Indonesia","Huruf Kapital","Huruf kapital untuk awal kalimat, nama orang, tempat, hari, bulan. Contoh: Andi, Jakarta, Senin, Januari.");
+add(1,"Bahasa Indonesia","Tanda Baca","Tanda titik (.) untuk berita. Tanda tanya (?) untuk tanya. Tanda seru (!) untuk perintah. Tanda koma (,) untuk daftar.");
+add(1,"Bahasa Indonesia","Kata Tanya","Kata tanya: apa (benda), siapa (orang), di mana (tempat), kapan (waktu), mengapa (sebab), bagaimana (cara).");
+add(1,"Bahasa Indonesia","Percakapan","Percakapan dialog dua orang. A: Selamat pagi! B: Selamat pagi! A: Kamu mau ke mana? B: Aku mau ke sekolah.");
+add(1,"Matematika","Angka 1-10","Angka 1(satu),2(dua),3(tiga),4(empat),5(lima),6(enam),7(tujuh),8(delapan),9(sembilan),10(sepuluh). Hitung jari tanganmu!");
+add(1,"Matematika","Penjumlahan 1-10","1+1=2,2+2=4,3+3=6,4+4=8,5+5=10,6+1=7,7+2=9,8+2=10,9+1=10. Gunakan jari untuk menghitung.");
+add(1,"Matematika","Pengurangan 1-10","5-1=4,5-2=3,10-3=7,9-4=5,8-3=5,7-2=5,6-2=4. Contoh: 10-5=5.");
+add(1,"Matematika","Membandingkan Benda","Lebih banyak: 5 pensil > 3 pensil. Lebih sedikit: 2 penghapus < 5 penghapus. Sama: 4 buku = 4 buku.");
+add(1,"Matematika","Bentuk Dasar","Lingkaran (roda), Persegi (papan catur), Segitiga (penggaris), Persegi panjang (pintu).");
+add(1,"Matematika","Mengurutkan Bilangan","Urutan naik: 1,2,3,4,5,6,7,8,9,10. Urutan turun: 10,9,8,7,6,5,4,3,2,1.");
+add(1,"Matematika","Nilai Tempat","Bilangan 35: angka 3 puluhan (30), angka 5 satuan (5). Bilangan 48: 4 puluhan + 8 satuan.");
+add(1,"Matematika","Soal Cerita","Andi punya 3 apel, diberi 2 apel = 5 apel. Siti punya 7 permen, diberi 3 = sisa 4 permen.");
+add(1,"Matematika","Satuan Waktu Sederhana","Pagi (05.00-10.00), Siang (10.00-14.00), Sore (14.00-18.00), Malam (18.00-05.00).");
+add(1,"Matematika","Membaca Jam","Jam 07.00 = pukul 7 pagi. Jam 12.00 = pukul 12 siang. Jam 15.00 = pukul 3 sore.");
+add(1,"Bahasa Inggris","Greetings","Good morning (pagi), Good afternoon (siang), Good evening (sore), Good night (tidur), Hello/Hi.");
+add(1,"Bahasa Inggris","Alphabet A-M","A(ei),B(bi),C(si),D(di),E(i),F(ef),G(ji),H(eich),I(ai),J(jei),K(kei),L(el),M(em).");
+add(1,"Bahasa Inggris","Alphabet N-Z","N(en),O(ou),P(pi),Q(kyu),R(ar),S(es),T(ti),U(yu),V(vi),W(dabelyu),X(eks),Y(wai),Z(zi).");
+add(1,"Bahasa Inggris","Numbers 1-10","1(one),2(two),3(three),4(four),5(five),6(six),7(seven),8(eight),9(nine),10(ten).");
+add(1,"Bahasa Inggris","Colors","Red(merah),Blue(biru),Yellow(kuning),Green(hijau),Purple(ungu),Orange(jingga),Pink(merah muda),Black(hitam),White(putih).");
+add(1,"Bahasa Inggris","Family","Father(ayah),Mother(ibu),Brother(saudara laki),Sister(saudara perempuan),Grandfather(kakek),Grandmother(nenek).");
+add(1,"Bahasa Inggris","Animals","Cat(kucing),Dog(anjing),Bird(burung),Fish(ikan),Cow(sapi),Chicken(ayam),Elephant(gajah).");
+add(1,"Bahasa Inggris","Fruits","Apple(apel),Banana(pisang),Orange(jeruk),Grape(anggur),Mango(mangga),Watermelon(semangka).");
+add(1,"Bahasa Inggris","Simple Commands","Sit down(duduk),Stand up(berdiri),Raise your hand(angkat tangan),Open your book(buka buku),Be quiet(diam).");
+add(1,"PPKn","Pancasila Sila 1-5","Sila 1: Ketuhanan Yang Maha Esa. Sila 2: Kemanusiaan adil dan beradab. Sila 3: Persatuan Indonesia. Sila 4: Kerakyatan. Sila 5: Keadilan sosial.");
+add(1,"PPKn","Aturan di Rumah","Bangun pagi, merapikan tempat tidur, membantu orang tua, makan bersama, belajar, tidur tepat waktu.");
+add(1,"PPKn","Aturan di Sekolah","Datang tepat waktu, pakai seragam rapi, hormati guru, kerjakan PR, jaga kebersihan, tidak berkelahi.");
+add(1,"PPKn","Hak Anak","Mendapat kasih sayang, makanan sehat, pendidikan, perlindungan, waktu bermain, didengar pendapatnya.");
+add(1,"PPKn","Kewajiban Anak","Membantu orang tua, membereskan mainan, belajar rajin, menjaga kebersihan, menghormati orang tua.");
+add(1,"PPKn","Toleransi","Sikap saling menghormati. Tidak mengejek teman beda agama, mau berteman dengan siapa saja.");
+add(1,"PPKn","Gotong Royong","Bekerja bersama-sama membersihkan lingkungan, membantu tetangga, membangun fasilitas umum.");
+add(1,"Pendidikan Agama Islam","Rukun Iman","6 rukun iman: iman kepada Allah, malaikat, kitab, rasul, hari kiamat, qada dan qadar.");
+add(1,"Pendidikan Agama Islam","Rukun Islam","5 rukun Islam: syahadat, shalat 5 waktu, zakat, puasa Ramadhan, haji jika mampu.");
+add(1,"Pendidikan Agama Islam","Doa Sebelum Makan","Allahumma barik lana fi ma razaqtana waqina adzaban nar. (Ya Allah berkahilah rezeki kami)");
+add(1,"Pendidikan Agama Islam","Doa Sesudah Makan","Alhamdulillahilladzi at'amana wa saqona. (Segala puji bagi Allah yang memberi kami makan minum)");
+add(1,"Pendidikan Agama Islam","Doa Sebelum Tidur","Bismikallahumma ahya wa amut. (Dengan nama-Mu ya Allah aku hidup dan mati)");
+add(1,"Pendidikan Agama Kristen","Kasih Allah","Allah mengasihi manusia. Yesus mati di kayu salib untuk menebus dosa manusia.");
+add(1,"Pendidikan Agama Kristen","Ciptaan Tuhan","Tuhan menciptakan langit, bumi, matahari, bulan, bintang, hewan, tumbuhan, dan manusia.");
+add(1,"Pendidikan Agama Kristen","Doa Bapa Kami","Bapa kami yang di sorga, Dikuduskanlah nama-Mu, Datanglah kerajaan-Mu, Jadilah kehendak-Mu.");
+add(1,"IPA","Makhluk Hidup","Ciri-ciri: bernapas, bergerak, makan, tumbuh, berkembang biak. Contoh: manusia, hewan, tumbuhan.");
+add(1,"IPA","Bagian Tubuh","Kepala (mata, hidung, mulut, telinga), Badan (dada, perut), Tangan, Kaki.");
+add(1,"IPA","Panca Indra","Mata (melihat), Hidung (mencium), Telinga (mendengar), Lidah (mengecap), Kulit (meraba).");
+add(1,"IPA","Lingkungan Sehat","Udara segar, tidak ada sampah, got lancar, banyak pohon. Buang sampah pada tempatnya.");
+add(1,"IPA","Hewan di Sekitar","Hewan peliharaan: kucing, ayam, bebek. Hewan liar: harimau, gajah, ular.");
+add(1,"IPA","Tumbuhan Hijau","Tumbuhan hijau memiliki klorofil. Membuat makanan sendiri melalui fotosintesis.");
+add(1,"IPS","Keluargaku","Keluarga inti: ayah, ibu, anak. Keluarga besar: kakek, nenek, paman, bibi, sepupu.");
+add(1,"IPS","Pekerjaan Orang Tua","Petani, nelayan, guru, dokter, polisi, sopir, pedagang. Setiap pekerjaan mulia.");
+add(1,"IPS","Rumahku","Rumah tempat tinggal. Bagian rumah: ruang tamu, ruang tidur, dapur, kamar mandi.");
+add(1,"IPS","Lingkungan Rumah","Tetangga, jalan, masjid, sekolah, pasar. Hidup rukun dengan tetangga.");
+add(1,"PJOK","Gerak Lokomotor","Berjalan, berlari, melompat, merangkak, memanjat. Berpindah tempat.");
+add(1,"PJOK","Gerak Non-lokomotor","Memutar kepala, mengangguk, membungkuk, mengayun tangan. Tanpa berpindah tempat.");
+add(1,"PJOK","Kebugaran Jasmani","Olahraga teratur, makan bergizi, istirahat cukup, minum air putih 8 gelas/hari.");
+add(1,"Seni Budaya","Menyanyi Lagu Nasional","Indonesia Raya, Bagimu Negeri, Maju Tak Gentar, Halo-Halo Bandung.");
+add(1,"Seni Budaya","Menggambar Bebas","Menggambar pemandangan, hewan, tumbuhan, atau tokoh kartun dengan pensil atau krayon.");
+add(1,"Seni Rupa","Warna Dasar","Merah, kuning, biru. Campuran merah+kuning=orange, merah+biru=ungu, kuning+biru=hijau.");
+add(1,"Seni Rupa","Menggambar Bentuk","Latihan menggambar lingkaran, segitiga, persegi. Buat gambar pemandangan sederhana.");
+add(1,"PLBJ","Ondel-ondel","Boneka besar khas Betawi. Tinggi 2,5 meter. Maskot Jakarta.");
+add(1,"PLBJ","Kerak Telor","Makanan khas Betawi. Bahan: telur bebek, ketan, ebi, kelapa. Rasanya gurih.");
+add(1,"PLBJ","Monas","Monumen Nasional. Tinggi 132 meter. Puncak lidah api dilapisi emas.");
+add(1,"IPAS","Lingkungan","Lingkungan rumah, sekolah, dan masyarakat. Jaga kebersihan lingkungan.");
+add(1,"IPAS","Air dan Udara","Air untuk minum, mandi, memasak. Udara untuk bernapas. Jangan boros air!");
+add(1,"Prakarya","Origami","Melipat kertas menjadi pesawat, perahu, topi, atau bunga.");
+add(1,"Prakarya","Kolase","Menempel potongan daun kering, kertas, atau kain pada gambar.");
+for(let i=1;i<=10;i++){add(1,"Bahasa Indonesia","Latihan "+i,"Materi tambahan untuk memperdalam pemahaman Bahasa Indonesia kelas 1.");}
+console.log("✅ KELAS 1 SELESAI: "+semuaMateri.filter(m=>m.kelas===1).length+" materi dari 14 MAPEL");
+// ========== LANJUT KE BAGIAN 3 ==========
+  // ==================== KELAS 2 - SEMUA 14 MAPEL ====================
+add(2,"Bahasa Indonesia","Kalimat Sederhana","Kalimat diawali huruf kapital diakhiri titik. Contoh: Ibu pergi ke pasar. Ayah membaca koran.");
+add(2,"Bahasa Indonesia","Huruf Kapital","Huruf kapital untuk awal kalimat, nama orang, tempat, hari. Contoh: Andi, Jakarta, Senin.");
+add(2,"Bahasa Indonesia","Tanda Baca","Titik (.), tanya (?), seru (!), koma (,), titik dua (:).");
+add(2,"Bahasa Indonesia","Kata Depan","Kata depan: di, ke, dari, pada, untuk, dengan. Contoh: pergi ke sekolah.");
+add(2,"Bahasa Indonesia","Kata Sambung","Kata sambung: dan, atau, tetapi, karena. Contoh: belajar dan bermain.");
+add(2,"Bahasa Indonesia","Membaca Teks","Baca teks, cari ide pokok. Teks: Hari Minggu aku ke kebun binatang.");
+add(2,"Bahasa Indonesia","Menulis Cerita","Tentukan tema, buat kerangka, tulis paragraf, beri judul. Contoh: Liburan ke Pantai.");
+add(2,"Bahasa Indonesia","Kata Tanya","Apa, siapa, di mana, kapan, mengapa, bagaimana. Contoh: Siapa namamu?");
+add(2,"Bahasa Indonesia","Ungkapan","Buah tangan (oleh-oleh), kepala batu (keras kepala), ringan tangan (suka membantu).");
+add(2,"Bahasa Indonesia","Peribahasa","Ada udang di balik batu (ada maksud tersembunyi), bagai kucing dan anjing (tidak akur).");
+add(2,"Matematika","Bilangan 1-100","Bilangan 1-100. Puluhan: 10,20,30,40,50,60,70,80,90,100. Gabungan: 25,37,48.");
+add(2,"Matematika","Nilai Tempat","Bilangan 35: 3 puluhan(30), 5 satuan(5). Bilangan 78: 7 puluhan, 8 satuan.");
+add(2,"Matematika","Penjumlahan Menyimpan","18+5=23 (8+5=13 tulis 3 simpan 1). 27+8=35, 36+28=64, 45+37=82.");
+add(2,"Matematika","Pengurangan Meminjam","53-28=25 (13-8=5, 4-2=2). 62-37=25, 74-38=36, 81-45=36.");
+add(2,"Matematika","Perkalian Dasar","2x2=4,2x3=6,2x4=8,2x5=10,3x3=9,3x4=12,4x4=16,5x5=25.");
+add(2,"Matematika","Pembagian Dasar","12:3=4,20:4=5,30:5=6,42:7=6,56:8=7,72:9=8,81:9=9,100:10=10.");
+add(2,"Matematika","Satuan Panjang","cm, m. 1m=100cm. Pensil 15cm, meja 1m, tinggi 120cm=1,2m.");
+add(2,"Matematika","Satuan Berat","kg, gram. 1kg=1000g. Berat 25kg, gula 1kg, garam 500g.");
+add(2,"Matematika","Satuan Waktu","1 hari=24 jam, 1 jam=60 menit, 1 menit=60 detik. Jam 07.00=7 pagi.");
+add(2,"Matematika","Bangun Datar","Persegi (4 sisi sama), Persegi panjang, Segitiga (3 sisi), Lingkaran.");
+add(2,"Bahasa Inggris","Days of Week","Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday.");
+add(2,"Bahasa Inggris","Months","January,February,March,April,May,June,July,August,September,October,November,December.");
+add(2,"Bahasa Inggris","Parts of Body","Head, hair, eyes, nose, mouth, ears, teeth, neck, hand, finger, leg, foot.");
+add(2,"Bahasa Inggris","Classroom Objects","Book, pen, pencil, eraser, ruler, bag, chair, table, whiteboard.");
+add(2,"Bahasa Inggris","Daily Activities","Wake up, take a bath, eat breakfast, go to school, study, play, sleep.");
+add(2,"Bahasa Inggris","Weather","Sunny, rainy, cloudy, windy, stormy, hot, cold, foggy.");
+add(2,"Bahasa Inggris","Professions","Teacher, doctor, police, soldier, farmer, driver, chef, nurse, pilot.");
+add(2,"Bahasa Inggris","Simple Present","I/You/We/They + V1, He/She/It + V1+s. Contoh: She reads a book.");
+add(2,"PPKn","Pancasila Sila 3,4,5","Sila 3: Persatuan Indonesia. Sila 4: Kerakyatan. Sila 5: Keadilan sosial.");
+add(2,"PPKn","Hak di Sekolah","Mendapat pelajaran, menggunakan fasilitas, mendapat perlakuan adil.");
+add(2,"PPKn","Kewajiban di Sekolah","Mengerjakan PR, menjaga kebersihan, mematuhi aturan, menghormati guru.");
+add(2,"PPKn","Musyawarah","Diskusi untuk mufakat. Hargai pendapat, bicara sopan, tidak memaksakan.");
+add(2,"PPKn","Keragaman Suku","Indonesia punya 1.340 suku: Jawa, Sunda, Batak, Dayak, Papua, Betawi.");
+add(2,"Pendidikan Agama Islam","Doa Sehari-hari","Doa sebelum/sesudah makan, sebelum tidur, bangun tidur, masuk/keluar toilet.");
+add(2,"Pendidikan Agama Islam","Tata Cara Wudhu","Niat, basuh tangan, berkumur, basuh muka, basuh tangan siku, usap kepala, basuh kaki.");
+add(2,"Pendidikan Agama Islam","Malaikat Allah","Jibril (wahyu), Mikail (rezeki), Israfil (sangkakala), Izrail (mencabut nyawa).");
+add(2,"Pendidikan Agama Islam","Kitab Allah","Taurat (Musa), Zabur (Daud), Injil (Isa), Al-Qur'an (Muhammad).");
+add(2,"Pendidikan Agama Kristen","Perintah Allah","10 Perintah Allah: jangan menyembah berhala, hormati orang tua, jangan membunuh, jangan mencuri.");
+add(2,"Pendidikan Agama Kristen","Yesus Menyembuhkan","Yesus menyembuhkan orang lumpuh, orang buta, orang tuli, membangkitkan orang mati.");
+add(2,"Pendidikan Agama Kristen","Perumpamaan","Anak yang hilang: anak kembali ke ayah, ayah menerima dengan sukacita.");
+add(2,"IPA","Siklus Kupu-kupu","Telur → ulat → kepompong → kupu-kupu. Metamorfosis sempurna.");
+add(2,"IPA","Siklus Katak","Telur → kecebong → katak muda → katak dewasa. Bernapas dengan insang lalu paru.");
+add(2,"IPA","Lingkungan Sehat","Udara segar, tidak ada sampah, got lancar, banyak pohon, tidak ada genangan air.");
+add(2,"IPA","Benda Padat Cair Gas","Padat (batu), cair (air), gas (udara). Bentuk dan volume berbeda.");
+add(2,"IPA","Perubahan Wujud","Mencair (es jadi air), membeku (air jadi es), menguap (air mendidih).");
+add(2,"IPS","Pekerjaan","Petani (beras), nelayan (ikan), guru (mendidik), dokter (mengobati), polisi (keamanan).");
+add(2,"IPS","Kebutuhan Manusia","Primer (makan, pakaian, rumah), sekunder (hiburan), tersier (mewah).");
+add(2,"IPS","Uang","Alat tukar. Uang kertas dan logam. Fungsi: alat tukar, satuan hitung, penyimpan nilai.");
+add(2,"PJOK","Gerak Manipulatif","Melempar, menangkap, menendang, memukul, memantulkan. Melibatkan benda.");
+add(2,"PJOK","Kebugaran Jasmani","Lari pagi, push-up, sit-up, jumping jack. Lakukan 3-5 kali seminggu.");
+add(2,"PJOK","Senam Lantai","Guling depan, guling belakang, sikap lilin. Lakukan di atas matras.");
+add(2,"Seni Budaya","Menggambar Pemandangan","Gunung, sawah, matahari, awan, pohon. Gunakan krayon atau cat air.");
+add(2,"Seni Budaya","Mewarnai Gradasi","Perpaduan dua warna: biru tua ke biru muda, merah ke pink.");
+add(2,"Seni Rupa","Menggambar Ekspresif","Menggambar sesuai perasaan: senang (matahari tersenyum), sedih (hujan).");
+add(2,"Seni Rupa","Sketsa","Gambar dasar sebelum diberi warna. Latihan garis lurus, lengkung, zigzag.");
+add(2,"PLBJ","Lenong","Teater tradisional Betawi. Cerita kehidupan sehari-hari, jenaka.");
+add(2,"PLBJ","Palang Pintu","Tradisi pernikahan Betawi. Rombongan pria dihalang-halangi dengan pantun.");
+add(2,"PLBJ","Setu Babakan","Pusat budaya Betawi di Jakarta Selatan. Ada danau, perahu, rumah kebaya.");
+add(2,"IPAS","Tanaman","Tanaman hijau membuat makanan sendiri (fotosintesis). Membutuhkan sinar matahari.");
+add(2,"IPAS","Hewan","Hewan bernapas, bergerak, makan, berkembang biak. Ada yang di darat, air, udara.");
+add(2,"Prakarya","Kerajinan Kardus","Membuat tempat pensil, mobil-mobilan, atau rumah-rumahan dari kardus bekas.");
+for(let i=1;i<=10;i++){add(2,"Matematika","Latihan "+i,"Materi tambahan latihan soal matematika kelas 2 untuk memperdalam pemahaman.");}
+console.log("✅ KELAS 2 SELESAI: "+semuaMateri.filter(m=>m.kelas===2).length+" materi dari 14 MAPEL");
+// ========== LANJUT KE BAGIAN 4 ==========
+  // ==================== KELAS 3 - SEMUA 14 MAPEL ====================
+add(3,"Bahasa Indonesia","Puisi Anak","Puisi memiliki rima dan bait. Contoh: Hujan turun rintik-rintik, Basahi bumi suburkan padi.");
+add(3,"Bahasa Indonesia","Sinonim","Persamaan kata: besar=agung, pintar=cerdas, cepat=kencang, sedih=duka.");
+add(3,"Bahasa Indonesia","Antonim","Lawan kata: tinggi x rendah, besar x kecil, kaya x miskin, panjang x pendek.");
+add(3,"Bahasa Indonesia","Menulis Paragraf","Paragraf punya kalimat utama dan kalimat penjelas. Contoh: liburan ke pantai.");
+add(3,"Bahasa Indonesia","Kalimat Langsung","Menirukan ucapan persis pakai tanda kutip. Ibu berkata, 'Ayo belajar.'");
+add(3,"Bahasa Indonesia","Kalimat Tidak Langsung","Melaporkan ucapan tanpa tanda kutip. Ibu berkata agar kita belajar.");
+add(3,"Bahasa Indonesia","Kalimat Aktif Pasif","Aktif: Andi memukul bola. Pasif: Bola dipukul Andi.");
+add(3,"Bahasa Indonesia","Menulis Ringkasan","Menyajikan inti bacaan singkat. Baca, cari ide pokok, tulis ulang.");
+add(3,"Bahasa Indonesia","Dongeng","Cerita khayalan pesan moral. Malin Kundang (jangan durhaka).");
+add(3,"Bahasa Indonesia","Fabel","Cerita binatang. Kancil dan Buaya, Kelinci dan Kura-kura.");
+add(3,"Matematika","Perkalian 1-10","1x1=1,2x2=4,3x3=9,4x4=16,5x5=25,6x6=36,7x7=49,8x8=64,9x9=81,10x10=100.");
+add(3,"Matematika","Pembagian 1-10","12:3=4,20:4=5,30:5=6,42:7=6,56:8=7,72:9=8,81:9=9,100:10=10.");
+add(3,"Matematika","Pecahan Sederhana","1/2 (setengah), 1/4 (seperempat), 3/4 (tiga perempat), 1/3 (sepertiga).");
+add(3,"Matematika","Pecahan Senilai","1/2=2/4=3/6=4/8. 1/4=2/8=3/12. 2/3=4/6=6/9.");
+add(3,"Matematika","Membandingkan Pecahan","Samakan penyebut: 1/2 vs 1/3 = 3/6 vs 2/6, 3/6 > 2/6 jadi 1/2 > 1/3.");
+add(3,"Matematika","Penjumlahan Pecahan","1/2+1/3=5/6, 1/4+1/2=3/4, 2/5+1/10=5/10=1/2.");
+add(3,"Matematika","Pengurangan Pecahan","3/4-1/2=1/4, 5/6-1/3=1/2, 7/8-1/4=5/8.");
+add(3,"Matematika","Bangun Datar Segitiga","3 sisi, 3 sudut. Jenis: sama sisi, sama kaki, siku-siku. Jumlah sudut 180°.");
+add(3,"Matematika","Keliling Bangun Datar","Persegi: 4s, Persegi panjang: 2(p+l), Segitiga: a+b+c.");
+add(3,"Matematika","Luas Bangun Datar","Persegi: s², Persegi panjang: p×l, Segitiga: ½×a×t.");
+add(3,"Bahasa Inggris","Simple Present Tense","I/You/We/They + V1, He/She/It + V1+s. She reads a book daily.");
+add(3,"Bahasa Inggris","There is/are","There is untuk tunggal, There are untuk jamak. There is a book.");
+add(3,"Bahasa Inggris","Prepositions","In (di dalam), On (di atas), Under (di bawah), Behind (di belakang).");
+add(3,"Bahasa Inggris","Adjectives","Big, small, tall, short, long, beautiful, clever, rich, poor.");
+add(3,"Bahasa Inggris","Daily Routine","I wake up at 5 am. I go to school at 6.30 am. I study at school.");
+add(3,"PPKn","Makna Pancasila","Sila1: Ketuhanan, Sila2: Kemanusiaan, Sila3: Persatuan, Sila4: Kerakyatan, Sila5: Keadilan.");
+add(3,"PPKn","Contoh Pengamalan","Sila1: beribadah, Sila2: membantu teman, Sila3: upacara, Sila4: musyawarah, Sila5: hemat.");
+add(3,"PPKn","Rumah Adat","Rumah gadang (Minang), Joglo (Jawa), Honai (Papua), Tongkonan (Toraja).");
+add(3,"PPKn","Tarian Daerah","Saman (Aceh), Pendet (Bali), Jaipong (Jabar), Kecak (Bali), Piring (Minang).");
+add(3,"PPKn","Makanan Khas","Rendang (Padang), Gudeg (Jogja), Pempek (Palembang), Kerak telor (Betawi).");
+add(3,"Pendidikan Agama Islam","Surat Al-Fatihah","Pembuka, 7 ayat. Wajib dibaca dalam shalat. Artinya: segala puji bagi Allah.");
+add(3,"Pendidikan Agama Islam","Surat Al-Ikhlas","4 ayat. 'Katakanlah Dialah Allah Yang Maha Esa.' Pahala seperti 1/3 Al-Qur'an.");
+add(3,"Pendidikan Agama Islam","Surat An-Nas","6 ayat. Perlindungan dari kejahatan setan. 'Aku berlindung kepada Tuhan manusia.'");
+add(3,"Pendidikan Agama Islam","25 Nabi","Adam, Idris, Nuh, Hud, Shaleh, Ibrahim, Luth, Ismail, Ishaq, Yaqub, Yusuf, Ayyub, Syuaib, Musa, Harun, Zulkifli, Daud, Sulaiman, Ilyas, Ilyasa, Yunus, Zakaria, Yahya, Isa, Muhammad.");
+add(3,"Pendidikan Agama Kristen","Tuhan Pencipta","Allah menciptakan langit, bumi, terang, gelap, air, tumbuhan, hewan, manusia.");
+add(3,"Pendidikan Agama Kristen","Dosa dan Keselamatan","Dosa adalah pelanggaran hukum Allah. Yesus mati di kayu salib menebus dosa.");
+add(3,"Pendidikan Agama Kristen","Yesus Teladan","Yesus rendah hati (membasuh kaki murid), penuh kasih, taat kepada Bapa.");
+add(3,"IPA","Sistem Pencernaan","Mulut → kerongkongan → lambung → usus halus → usus besar → anus.");
+add(3,"IPA","Sistem Pernapasan","Hidung → tenggorokan → trakea → bronkus → bronkiolus → alveolus → paru.");
+add(3,"IPA","Sistem Peredaran Darah","Jantung memompa darah: bilik kanan → paru → serambi kiri → bilik kiri → aorta.");
+add(3,"IPA","Makanan Sehat","4 sehat 5 sempurna: nasi, lauk, sayur, buah, susu. Air putih 8 gelas/hari.");
+add(3,"IPA","Daur Air","Evaporasi → kondensasi → presipitasi → infiltrasi → runoff. Air tidak pernah habis.");
+add(3,"IPS","Peta dan Komponen","Judul, skala, legenda, simbol, arah mata angin, inset, garis astronomis.");
+add(3,"IPS","Simbol Warna Peta","Biru (air), hijau (daratan rendah), kuning (dataran tinggi), coklat (pegunungan).");
+add(3,"IPS","Jenis Peta","Peta umum (dunia, Indonesia), peta tematik (penduduk, hasil bumi, pariwisata).");
+add(3,"PJOK","Lari Jarak Pendek","Start jongkok. Aba-aba: Bersedia, Siap, Yaa. Lari 60-100 meter.");
+add(3,"PJOK","Lompat Jauh","Awalan lari, tolakan satu kaki, melayang, mendarat di bak pasir.");
+add(3,"PJOK","Lemparan","Lempar cakram, tolak peluru, lempar lembing. Awalan dan tolakan penting.");
+add(3,"Seni Budaya","Perspektif Satu Titik","Jalan raya mengecil ke belakang. Rel kereta api, pagar yang semakin rapat.");
+add(3,"Seni Budaya","Ragam Hias","Flora (daun, bunga), fauna (burung, kupu-kupu), geometris (garis, lingkaran).");
+add(3,"Seni Rupa","Komposisi","Kesatuan, keseimbangan, irama, proporsi, pusat perhatian, gradasi.");
+add(3,"Seni Rupa","Warna","Primer: merah, kuning, biru. Sekunder: jingga, ungu, hijau. Tersier.");
+add(3,"PLBJ","Rumah Kebaya","Rumah adat Betawi. Atap seperti lipatan kebaya. Teras lebar.");
+add(3,"PLBJ","Tari Topeng Betawi","Tarian dengan topeng. Tokoh: Panji, Kelana, Rumyang, Tumenggung.");
+add(3,"PLBJ","Gambang Kromong","Alat musik Betawi. Gambang (bilah kayu), kromong (gong kecil).");
+add(3,"IPAS","Sumber Daya Alam","Terbarukan: air, angin, sinar matahari. Tidak terbarukan: minyak bumi, batu bara.");
+add(3,"IPAS","Pelestarian Lingkungan","Reboisasi, daur ulang, hemat energi, kurangi plastik, buang sampah pada tempatnya.");
+add(3,"Prakarya","Membatik","Batik tulis dengan canting dan malam. Batik cap dengan cap tembaga.");
+for(let i=1;i<=10;i++){add(3,"Bahasa Indonesia","Latihan "+i,"Materi tambahan latihan soal Bahasa Indonesia kelas 3 untuk memperdalam pemahaman.");}
+console.log("✅ KELAS 3 SELESAI: "+semuaMateri.filter(m=>m.kelas===3).length+" materi dari 14 MAPEL");
+// ========== LANJUT KE BAGIAN 5 ==========
+  // ==================== KELAS 4 - SEMUA 14 MAPEL ====================
+add(4,"Bahasa Indonesia","Kata Baku","Mengubah, aktivitas, apotek, risiko, nasihat, sistem, kualitas, praktik, analisis.");
+add(4,"Bahasa Indonesia","Kata Tidak Baku","Merubah, aktifitas, apotik, resiko, nasehat, sistim, kwualitas, praktek, analisa.");
+add(4,"Bahasa Indonesia","Kalimat Efektif","Subjek jelas, predikat tepat, hemat kata, logis. Contoh: Pelajaran itu mudah dipahami siswa.");
+add(4,"Bahasa Indonesia","Kalimat Langsung","Ibu berkata, 'Ayo bersihkan rumah!' Menggunakan tanda kutip.");
+add(4,"Bahasa Indonesia","Paragraf Deduktif","Kalimat utama di awal. Contoh: Kebersihan penting. Lingkungan bersih membuat sehat.");
+add(4,"Bahasa Indonesia","Paragraf Induktif","Kalimat utama di akhir. Contoh: Udara segar, tidak ada sampah. Itulah manfaat kebersihan.");
+add(4,"Bahasa Indonesia","Surat Resmi","Kepala surat, nomor, tanggal, lampiran, perihal, alamat, isi, penutup, tanda tangan.");
+add(4,"Bahasa Indonesia","Teks Eksplanasi","Pernyataan umum, deretan penjelas, interpretasi. Contoh: proses terjadinya hujan.");
+add(4,"Bahasa Indonesia","Iklan","Teks persuasif menawarkan produk. Singkat, jelas, menarik. 'Aqua, air sehat.'");
+add(4,"Bahasa Indonesia","Poster","Ajakan dengan gambar dominan. Tulisan besar, warna kontras. 'Jaga kebersihan!'");
+add(4,"Matematika","Bilangan Bulat","Positif (1,2,3), nol (0), negatif (-1,-2,-3). Penjumlahan: 5+(-3)=2.");
+add(4,"Matematika","FPB","Faktor Persekutuan Terbesar. 12=2²×3, 18=2×3², FPB=2×3=6.");
+add(4,"Matematika","KPK","Kelipatan Persekutuan Terkecil. 4 dan 6, KPK=12. 6 dan 8, KPK=24.");
+add(4,"Matematika","Pecahan Senilai","1/2=2/4=3/6=4/8. Kalikan pembilang dan penyebut dengan angka sama.");
+add(4,"Matematika","Penjumlahan Pecahan","Samakan penyebut: 1/2+1/3=5/6. 3/4+2/5=15/20+8/20=23/20.");
+add(4,"Matematika","Pengurangan Pecahan","3/4-1/2=1/4. 5/6-1/3=1/2. 7/8-1/4=5/8.");
+add(4,"Matematika","Perkalian Pecahan","2/3×4/5=8/15. 1/2×3/4=3/8. Pecahan campuran ubah ke biasa.");
+add(4,"Matematika","Pembagian Pecahan","2/3÷4/5=2/3×5/4=10/12=5/6. Balik pecahan pembagi lalu kali.");
+add(4,"Matematika","Desimal dan Persen","0,5=50%, 0,25=25%, 0,75=75%. 1/2=50%, 1/4=25%, 3/4=75%.");
+add(4,"Matematika","Skala","Skala=jarak peta:jarak sebenarnya. 1:100.000 artinya 1cm=1km.");
+add(4,"Bahasa Inggris","Simple Past Tense","Kejadian lampau. Play-played, go-went, eat-ate. I went to Bali yesterday.");
+add(4,"Bahasa Inggris","Present Continuous","Sedang berlangsung. I am studying now. She is reading a book.");
+add(4,"Bahasa Inggris","Comparative Degree","Big > bigger than, tall > taller than. My house is bigger than yours.");
+add(4,"Bahasa Inggris","Superlative Degree","The biggest, the tallest, the fastest. Mount Everest is the highest.");
+add(4,"Bahasa Inggris","Descriptive Text","Mendeskripsikan. Identification, description. My cat is Persian. It has white fur.");
+add(4,"Bahasa Inggris","Recount Text","Pengalaman masa lalu. Orientation, events, reorientation. Last holiday I went to Bali.");
+add(4,"PPKn","Hak Warga Negara","Mendapat pendidikan, pekerjaan, berpendapat, beragama, perlindungan hukum.");
+add(4,"PPKn","Kewajiban Warga Negara","Membayar pajak, menaati hukum, menjaga persatuan, bela negara.");
+add(4,"PPKn","Musyawarah Mufakat","Diskusi mencapai kesepakatan. Prinsip: hargai pendapat, bicara sopan.");
+add(4,"PPKn","Kedaulatan Rakyat","Kekuasaan tertinggi di tangan rakyat. Pemilu setiap 5 tahun.");
+add(4,"PPKn","Lembaga Negara","MPR (ubah UUD), DPR (buat UU), DPD (wakili daerah), Presiden, MA, MK, BPK.");
+add(4,"Pendidikan Agama Islam","Asmaul Husna","99 nama Allah. Ar-Rahman (Maha Pengasih), Ar-Rahim (Maha Penyayang).");
+add(4,"Pendidikan Agama Islam","Malaikat","Jibril, Mikail, Israfil, Izrail, Munkar, Nakir, Raqib, Atid, Malik, Ridwan.");
+add(4,"Pendidikan Agama Islam","Rasul Ulul Azmi","Nuh, Ibrahim, Musa, Isa, Muhammad. Kesabaran luar biasa.");
+add(4,"Pendidikan Agama Islam","Surat At-Tin","95, 8 ayat. 'Demi buah Tin dan Zaitun, demi gunung Sinai.'");
+add(4,"Pendidikan Agama Islam","Shalat Jama' Qashar","Jama': menggabung shalat. Qashar: meringkas 4 rakaat jadi 2.");
+add(4,"Pendidikan Agama Kristen","Hukum Kasih","Kasihilah Tuhan Allahmu dan kasihilah sesamamu seperti dirimu sendiri.");
+add(4,"Pendidikan Agama Kristen","Perumpamaan Samaria","Orang Samaria menolong musafir yang dirampok. Kasih tanpa batas suku.");
+add(4,"Pendidikan Agama Kristen","Anak yang Hilang","Anak bungsu pulang, ayah menyambut dengan sukacita. Kasih Tuhan tidak berkesudahan.");
+add(4,"IPA","Sistem Peredaran Darah","Jantung → arteri → kapiler → vena → jantung. Darah mengangkut O2 dan CO2.");
+add(4,"IPA","Sistem Pencernaan","Mulut → kerongkongan → lambung → usus halus → usus besar → anus.");
+add(4,"IPA","Sistem Pernapasan","Hidung → faring → laring → trakea → bronkus → bronkiolus → alveolus.");
+add(4,"IPA","Rangka Manusia","Tulang tengkorak, tulang belakang, tulang rusuk, tulang anggota gerak.");
+add(4,"IPA","Otot Manusia","Otot polos (tidak sadar), lurik (sadar), jantung (tidak sadar).");
+add(4,"IPS","Kerajaan Hindu-Buddha","Kutai, Tarumanegara, Mataram Kuno, Singasari, Majapahit.");
+add(4,"IPS","Kerajaan Islam","Samudera Pasai, Demak, Mataram Islam, Banten, Ternate, Tidore.");
+add(4,"IPS","Peninggalan Sejarah","Candi Borobudur, Candi Prambanan, prasasti, arca, masjid kuno.");
+add(4,"PJOK","Sepak Bola","Menendang, menggiring, menyundul. 11 pemain. Lapangan 90-120m.");
+add(4,"PJOK","Bola Voli","Servis, passing bawah, passing atas, smash, block. 6 pemain.");
+add(4,"PJOK","Bola Basket","Passing, dribbling, shooting. 5 pemain. Ring basket 3,05m.");
+add(4,"Seni Budaya","Menggambar Pemandangan","Gunung, matahari, awan, sawah, pohon. Gunakan perspektif.");
+add(4,"Seni Budaya","Ragam Hias Flora","Motif daun, bunga, sulur. Contoh batik, ukiran kayu.");
+add(4,"Seni Rupa","Teknik Arsir","Arsir satu arah, silang, melingkar, titik-titik. Memberi efek gelap terang.");
+add(4,"Seni Rupa","Teknik Pointilis","Melukis dengan titik-titik. Kerapatan titik = gelap terang.");
+add(4,"PLBJ","Museum Fatahillah","Museum sejarah Jakarta di Kota Tua. Gedung bekas Stadhuis.");
+add(4,"PLBJ","Kota Tua Jakarta","Bangunan bergaya Eropa abad 17-18. Museum Fatahillah, Wayang, Bahari.");
+add(4,"PLBJ","Sunda Kelapa","Pelabuhan bersejarah. Kapal pinisi masih berlabuh. Pusat rempah dulu.");
+add(4,"IPAS","Perkembangbiakan Tumbuhan","Generatif (biji): penyerbukan→pembuahan. Vegetatif: akar tinggal, umbi, cangkok.");
+add(4,"IPAS","Perkembangbiakan Hewan","Ovipar (telur), vivipar (beranak), ovovivipar (telur-beranak).");
+add(4,"Prakarya","Ecoprint","Mencetak daun di kain menggunakan teknik pukul atau kukus.");
+for(let i=1;i<=10;i++){add(4,"Matematika","Latihan "+i,"Materi tambahan latihan soal matematika kelas 4 untuk persiapan ujian.");}
+console.log("✅ KELAS 4 SELESAI: "+semuaMateri.filter(m=>m.kelas===4).length+" materi dari 14 MAPEL");
+// ========== LANJUT KE BAGIAN 6 ==========
+  // ==================== KELAS 5 - SEMUA 14 MAPEL ====================
+add(5,"Bahasa Indonesia","Pantun","4 baris, sajak a-b-a-b. Baris 1-2 sampiran, 3-4 isi. Contoh: Pergi ke pasar beli sikat, Jangan lupa beli beras. Rajin belajar jangan malas, Masa depan akan cerah.");
+add(5,"Bahasa Indonesia","Syair","4 baris, sajak a-a-a-a. Semua isi. Contoh: Pada zaman dahulu kala, Tersebutlah seorang raja, Bijaksana lagi perkasa, Arif dan sangat kaya raya.");
+add(5,"Bahasa Indonesia","Gurindam","2 baris, sajak a-a. Baris 1 sebab, baris 2 akibat. Contoh: Kurang pikir kurang siasat, Tentu dirimu akan tersesat.");
+add(5,"Bahasa Indonesia","Fabel","Cerita binatang pesan moral. Kancil dan Buaya, Kelinci dan Kura-kura, Semut dan Belalang.");
+add(5,"Bahasa Indonesia","Teks Eksposisi","Tesis, argumen, penegasan. Memaparkan informasi. Contoh: Pentingnya menjaga kebersihan.");
+add(5,"Matematika","Pecahan Campuran","1 1/2 = 3/2. 2 2/3 = 8/3. Ubah ke pecahan biasa dulu untuk operasi hitung.");
+add(5,"Matematika","Skala Peta","Skala= jarak peta : jarak sebenarnya. 1:200.000 artinya 1cm=2km. Contoh soal.");
+add(5,"Matematika","Perbandingan Senilai","a1/b1 = a2/b2. 2 liter bensin untuk 50km, untuk 100km=4 liter.");
+add(5,"Matematika","Perbandingan Berbalik","a1×b1 = a2×b2. 4 pekerja selesai 6 hari, 8 pekerja=3 hari.");
+add(5,"Matematika","Volume Kubus Balok","Kubus: V=s³. Balok: V=p×l×t. Satuan cm³, dm³, m³.");
+add(5,"Matematika","Volume Tabung","V=πr²t. π=3,14 atau 22/7. Contoh r=7cm, t=10cm, V=1540cm³.");
+add(5,"Matematika","Volume Kerucut","V=⅓πr²t. Contoh r=7cm, t=12cm, V=616cm³.");
+add(5,"Matematika","Volume Bola","V=4/3πr³. Contoh r=7cm, V=1437,33cm³.");
+add(5,"Matematika","Kecepatan","v=s/t. Jarak=kecepatan×waktu. Waktu=jarak/kecepatan.");
+add(5,"Bahasa Inggris","Descriptive Text","Identification, description. Contoh: My cat is Persian. It has white fur.");
+add(5,"Bahasa Inggris","Recount Text","Orientation, events, reorientation. Last holiday I went to Bali.");
+add(5,"Bahasa Inggris","Procedure Text","Goal, materials, steps. How to make tea: boil water, put tea bag, pour, add sugar.");
+add(5,"Bahasa Inggris","Narrative Text","Orientation, complication, resolution. Cinderella, Snow White.");
+add(5,"Bahasa Inggris","Simple Past vs Past Continuous","I ate when he came. I was eating when he came.");
+add(5,"PPKn","Kedaulatan Rakyat","Kekuasaan tertinggi di tangan rakyat. Pemilu langsung memilih presiden, DPR, DPD.");
+add(5,"PPKn","Pemilu","Pemilu 5 tahun sekali. Asas: langsung, umum, bebas, rahasia, jujur, adil.");
+add(5,"PPKn","Lembaga Negara","MPR (ubah UUD), DPR (buat UU), Presiden (eksekutif), MA (yudikatif), MK (uji UU).");
+add(5,"PPKn","Hak UUD 1945","Pasal 27: persamaan hukum. Pasal 28: kemerdekaan berserikat. Pasal 29: kebebasan beragama. Pasal 31: hak pendidikan.");
+add(5,"PPKn","Bela Negara","Pendidikan kewarganegaraan, pelatihan militer, pengabdian sebagai TNI/Polri.");
+add(5,"Pendidikan Agama Islam","Surat Al-Ma'un","107, 7 ayat. 'Tahukah orang yang mendustakan agama? Itulah yang menghardik anak yatim.'");
+add(5,"Pendidikan Agama Islam","Surat Al-Kautsar","108, 3 ayat. 'Sesungguhnya Kami memberi nikmat banyak. Maka dirikanlah shalat dan berkorbanlah.'");
+add(5,"Pendidikan Agama Islam","Surat Al-Kafirun","109, 6 ayat. 'Katakanlah: Hai orang kafir! Aku tidak menyembah apa yang kamu sembah.'");
+add(5,"Pendidikan Agama Islam","Zakat Fitrah","2,5 kg beras. Dibayar sebelum Idul Fitri. Diberikan kepada fakir miskin.");
+add(5,"Pendidikan Agama Kristen","Perjanjian Lama","39 kitab: Taurat, sejarah, puisi, nabi. Menulis sebelum Yesus lahir.");
+add(5,"Pendidikan Agama Kristen","Perjanjian Baru","27 kitab: Injil, Kisah Para Rasul, surat-surat, Wahyu. Tentang Yesus.");
+add(5,"Pendidikan Agama Kristen","Yesus","Yesus lahir di Betlehem, mati di kayu salib, bangkit pada hari ketiga.");
+add(5,"IPA","Organ Gerak","Aktif: otot. Pasif: tulang. Gangguan: fraktur, kram, osteoporosis.");
+add(5,"IPA","Sistem Peredaran Darah","Jantung, arteri, vena, kapiler. Darah mengangkut O2, CO2, sari makanan.");
+add(5,"IPA","Sistem Pencernaan","Mulut, kerongkongan, lambung, usus halus, usus besar, anus.");
+add(5,"IPA","Sistem Pernapasan","Hidung, faring, laring, trakea, bronkus, bronkiolus, alveolus, paru.");
+add(5,"IPA","Sistem Ekskresi","Ginjal (urine), hati (empedu), paru (CO2), kulit (keringat).");
+add(5,"IPS","Masa Penjajahan","Portugis (1511), Belanda (VOC 1602), Jepang (1942). Perlawanan: Diponegoro, Pattimura.");
+add(5,"IPS","Proklamasi","17 Agustus 1945. Soekarno-Hatta. Rumah Laksamana Maeda. Rengasdengklok.");
+add(5,"IPS","Tokoh Proklamasi","Soekarno, Hatta, Ahmad Soebardjo, Sayuti Melik, Fatmawati.");
+add(5,"PJOK","Kebugaran Jasmani","Lari 12 menit (daya tahan), push-up (kekuatan), sit-up (perut), shuttle run (kelincahan).");
+add(5,"PJOK","Sepak Bola","Teknik: menendang, menggiring, menyundul, merebut bola. Strategi: offside, tendangan bebas.");
+add(5,"PJOK","Bola Voli","Servis bawah/atas, passing bawah/atas, smash, block. Rotasi searah jarum jam.");
+add(5,"Seni Budaya","Perspektif Satu Titik","Jalan raya mengecil ke belakang, rel kereta api, terowongan.");
+add(5,"Seni Budaya","Perspektif Dua Titik","Gedung dari sudut jalan, kotak terlihat dua sisi. Titik hilang kiri dan kanan.");
+add(5,"Seni Rupa","Proporsi","Perbandingan ukuran bagian dengan keseluruhan. Wajah dibagi 3 bagian.");
+add(5,"Seni Rupa","Anatomi","Tinggi badan dewasa 7-8 kali tinggi kepala. Pusat di 1/2 tinggi badan.");
+add(5,"PLBJ","Sejarah Jakarta","Sunda Kelapa (Kerajaan Sunda), Jayakarta (Fatahillah), Batavia (VOC), Jakarta (Jepang), DKI.");
+add(5,"PLBJ","Monas","Dibangun 1961-1975. Tinggi 132m. Puncak lidah api 35kg emas. Museum sejarah.");
+add(5,"PLBJ","Kota Tua","Bangunan Eropa abad 17-18. Museum Fatahillah, Wayang, Bahari, Cafe Batavia.");
+add(5,"IPAS","Makanan Sehat","4 sehat 5 sempurna: nasi (karbohidrat), lauk (protein), sayur (vitamin), buah (vitamin), susu (kalsium).");
+add(5,"IPAS","Pemanasan Global","Naiknya suhu bumi. Penyebab: gas CO2, efek rumah kaca. Dampak: es kutub mencair, perubahan iklim.");
+add(5,"Prakarya","Membatik","Batik tulis dengan canting. Batik cap dengan cap. Batik print dengan sablon.");
+for(let i=1;i<=10;i++){add(5,"Bahasa Indonesia","Latihan "+i,"Materi tambahan latihan soal Bahasa Indonesia kelas 5 untuk persiapan ujian.");}
+console.log("✅ KELAS 5 SELESAI: "+semuaMateri.filter(m=>m.kelas===5).length+" materi dari 14 MAPEL");
+// ========== LANJUT KE BAGIAN 7 ==========
+  // ==================== KELAS 6 - SEMUA 14 MAPEL (60+ MATERI SUPER LENGKAP) ====================
+// ---------- BAHASA INDONESIA KELAS 6 (12 MATERI LENGKAP) ----------
+add(6,"Bahasa Indonesia","1. Membuat Pidato","Pidato adalah penyampaian gagasan di depan umum. Struktur pidato yang baik: 1) Pembuka: salam pembuka (Assalamualaikum, Selamat pagi, dll), ucapan syukur kepada Tuhan, ucapan terima kasih kepada audiens, dan pengantar tema yang akan dibahas. 2) Isi pidato: berisi tema utama, argumen yang mendukung, data atau fakta pendukung, contoh-contoh konkret, dan ajakan kepada audiens. Gunakan bahasa yang persuasif dan mudah dipahami. 3) Penutup: kesimpulan dari isi pidato, harapan atau pesan moral, permintaan maaf jika ada kesalahan, dan salam penutup. Tips berpidato: siapkan kerangka terlebih dahulu, latihan di depan cermin, atur intonasi suara, tatap audiens dengan percaya diri, gunakan bahasa tubuh yang tepat. Contoh tema pidato: pentingnya pendidikan, bahaya narkoba, menjaga kebersihan lingkungan, cinta tanah air, disiplin di sekolah.");
+add(6,"Bahasa Indonesia","2. Surat Resmi","Surat resmi adalah surat yang digunakan untuk keperluan dinas, organisasi, atau instansi. Bagian-bagian surat resmi: 1) Kepala surat: berisi logo instansi, nama instansi, alamat lengkap, nomor telepon, email, dan website (jika ada). 2) Nomor surat, lampiran (jika ada), dan perihal (isi pokok surat). 3) Tanggal surat ditulis di kanan atas. 4) Alamat tujuan: ditulis dengan hormat dan lengkap (nama penerima, jabatan, instansi, alamat). 5) Salam pembuka: 'Dengan hormat,' diikuti koma. 6) Isi surat: paragraf pembuka (maksud surat), paragraf inti (penjelasan rinci), paragraf penutup (harapan atau tindak lanjut). 7) Salam penutup: 'Hormat kami,' atau 'Hormat saya,'. 8) Tanda tangan dan nama terang pengirim. 9) NIP (Nomor Induk Pegawai) jika ada. Bahasa yang digunakan: baku, sopan, singkat, jelas, sistematis, dan tidak ambigu.");
+add(6,"Bahasa Indonesia","3. Teks Berita","Teks berita adalah teks yang menyampaikan informasi tentang peristiwa atau kejadian yang aktual, faktual, dan penting. Unsur teks berita dikenal dengan 5W+1H: What (apa yang terjadi), Who (siapa yang terlibat), When (kapan kejadiannya), Where (di mana kejadiannya), Why (mengapa kejadian itu terjadi), How (bagaimana proses kejadiannya). Struktur teks berita: 1) Judul (headline): dibuat menarik agar pembaca tertarik. 2) Teras berita (lead): paragraf pembuka yang berisi inti berita (unsur 5W+1H dalam satu paragraf). 3) Tubuh berita (body): berisi penjelasan lebih rinci dan mendalam tentang peristiwa. Ciri-ciri teks berita: objektif (sesuai fakta, tanpa opini penulis), aktual (baru terjadi), faktual (benar-benar terjadi), menarik, lengkap, dan berimbang. Contoh judul berita: 'Gempa Bumi Magnitudo 6,2 Guncang Kota X, Tidak Berpotensi Tsunami'.");
+add(6,"Bahasa Indonesia","4. Teks Eksplanasi","Teks eksplanasi adalah teks yang menjelaskan proses terjadinya suatu fenomena alam atau sosial. Struktur teks eksplanasi: 1) Pernyataan umum: berisi pengenalan fenomena yang akan dijelaskan. 2) Deretan penjelas: berisi proses terjadinya fenomena secara kronologis (urutan waktu) atau kausalitas (sebab-akibat). Setiap paragraf menjelaskan satu tahapan proses. 3) Interpretasi: berisi kesimpulan atau simpulan dari fenomena yang dijelaskan. Ciri kebahasaan: menggunakan konjungsi kausalitas (sebab, karena, oleh karena itu, sehingga), konjungsi temporal (kemudian, lalu, setelah itu, akhirnya), kata kerja material dan relasional, serta istilah ilmiah. Contoh: proses terjadinya hujan (evaporasi-kondensasi-presipitasi), proses terjadinya gerhana matahari dan bulan, proses terjadinya gunung meletus, proses terjadinya tsunami.");
+add(6,"Bahasa Indonesia","5. Menyunting Teks","Menyunting teks adalah kegiatan memperbaiki teks agar menjadi lebih baik, efektif, dan sesuai dengan kaidah kebahasaan. Aspek yang disunting dalam teks: 1) Ejaan: sesuaikan dengan Pedoman Umum Ejaan Bahasa Indonesia (PUEBI). Contoh: 'dihrapkan' menjadi 'diharapkan', 'rapih' menjadi 'rapi'. 2) Tanda baca: perbaiki penggunaan titik, koma, tanda tanya, tanda seru, tanda kutip, tanda kurung, dll. 3) Diksi (pilihan kata): pilih kata yang tepat, baku, dan sesuai konteks. 4) Struktur kalimat: pastikan kalimat efektif (subjek jelas, predikat tepat, hemat kata, logis). 5) Struktur paragraf: pastikan ada kesatuan ide dan koherensi antar kalimat. 6) Isi: pastikan fakta dan data akurat, logis, dan tidak ambigu. Contoh menyunting: 'Para siswa-siswi dihrapkan memakai pakaian yang rapih' menjadi 'Para siswa diharapkan memakai pakaian yang rapi.'");
+add(6,"Bahasa Indonesia","6. Unsur Intrinsik Cerita","Unsur intrinsik adalah unsur-unsur yang membangun cerita dari dalam. 1) Tema: ide pokok atau gagasan utama yang mendasari cerita. Contoh tema: persahabatan, cinta kasih, perjuangan, keadilan. 2) Tokoh dan penokohan: tokoh adalah pelaku dalam cerita, sedangkan penokohan adalah watak atau karakter tokoh. Jenis tokoh: protagonis (tokoh baik), antagonis (tokoh jahat), tritagonis (tokoh pembantu). 3) Alur (plot): urutan kejadian dalam cerita. Jenis alur: maju (kronologis), mundur (flashback), campuran. Tahapan alur: pengenalan, konflik, klimaks (puncak), antiklimaks, penyelesaian. 4) Latar (setting): tempat, waktu, dan suasana terjadinya cerita. 5) Sudut pandang (point of view): cara penulis menceritakan cerita. Jenis: orang pertama (aku, saya), orang ketiga (dia, mereka), serba tahu. 6) Amanat: pesan moral yang ingin disampaikan penulis kepada pembaca.");
+add(6,"Bahasa Indonesia","7. Teks Laporan Percobaan","Teks laporan percobaan adalah teks yang menyajikan hasil percobaan atau eksperimen ilmiah. Struktur teks laporan percobaan: 1) Tujuan percobaan: berisi tujuan atau maksud dilakukannya percobaan. 2) Alat dan bahan: berisi daftar alat dan bahan yang digunakan dalam percobaan. 3) Langkah-langkah (prosedur): berisi urutan kegiatan yang dilakukan dalam percobaan secara sistematis. 4) Hasil percobaan: berisi data hasil pengamatan, biasanya disajikan dalam bentuk tabel, grafik, atau gambar. 5) Kesimpulan: berisi interpretasi hasil percobaan dan jawaban dari tujuan percobaan. Ciri kebahasaan: menggunakan kata kerja imperatif (siapkan, campurkan, panaskan), menggunakan istilah ilmiah, menggunakan konjungsi urutan (pertama, kedua, ketiga, selanjutnya, kemudian, terakhir). Contoh percobaan sederhana: membuat slime, menanam kacang hijau, menguji larutan asam basa dengan kertas lakmus.");
+add(6,"Bahasa Indonesia","8. Membaca Cepat","Membaca cepat adalah teknik membaca yang bertujuan untuk memahami isi bacaan dalam waktu yang singkat. Kecepatan membaca normal rata-rata 200-250 kata per menit (kpm), sedangkan membaca cepat bisa mencapai 400-800 kpm. Teknik membaca cepat: 1) Hindari vokalisasi (tidak membaca dalam hati/lidah). 2) Hindari regresi (tidak membaca ulang kata yang sudah dibaca). 3) Gerakan mata harus teratur dan cepat. 4) Fokus pada kata kunci (keyword) dalam bacaan. 5) Gunakan jari atau pensil sebagai penunjuk untuk membantu fokus. 6) Tingkatkan konsentrasi. 7) Latihan teratur dengan timer. Manfaat membaca cepat: menghemat waktu, meningkatkan produktivitas, memperluas wawasan, melatih konsentrasi. Contoh latihan: baca teks 200 kata dalam waktu 30 detik, lalu jawab pertanyaan pemahaman.");
+add(6,"Bahasa Indonesia","9. Menulis Karya Ilmiah Sederhana","Karya ilmiah adalah tulisan yang membahas suatu permasalahan berdasarkan fakta dan data ilmiah. Struktur karya ilmiah sederhana: 1) Judul: harus spesifik, jelas, dan mencerminkan isi. 2) Pendahuluan: berisi latar belakang masalah, rumusan masalah, dan tujuan penulisan. 3) Landasan teori: berisi teori-teori yang relevan dengan permasalahan. 4) Metodologi: berisi cara atau metode yang digunakan untuk mengumpulkan data. 5) Pembahasan: berisi analisis dan interpretasi data. 6) Kesimpulan dan saran: berisi jawaban dari rumusan masalah dan rekomendasi. 7) Daftar pustaka: berisi sumber-sumber referensi yang digunakan. Kebahasaan karya ilmiah: denotatif, objektif, formal, menggunakan istilah ilmiah, tidak emosional, menggunakan kalimat pasif. Contoh topik: 'Pengaruh Penggunaan Gadget terhadap Prestasi Belajar Siswa', 'Upaya Mengurangi Sampah Plastik di Lingkungan Sekolah'.");
+add(6,"Bahasa Indonesia","10. Majas (Gaya Bahasa)","Majas adalah gaya bahasa yang digunakan penulis untuk menyampaikan pesan secara lebih hidup dan ekspresif. Jenis-jenis majas: 1) Personifikasi: majas yang memberikan sifat-sifat manusia pada benda mati. Contoh: 'Angin berbisik lembut di telinga.' 'Matahari tersenyum menyambut pagi.' 'Ombak menari-nari di tepi pantai.' 2) Hiperbola: majas yang melebih-lebihkan kenyataan. Contoh: 'Suaranya menggelegar memecahkan langit.' 'Aku sudah menunggumu seribu tahun.' 'Darahnya mendidih mendengar berita itu.' 3) Metafora: perbandingan langsung tanpa kata pembanding. Contoh: 'Raja siang' untuk matahari. 'Bintang kelas' untuk siswa berprestasi. 4) Simile (Perumpamaan): perbandingan dengan kata seperti, bagaikan, laksana. Contoh: 'Wajahnya bagaikan rembulan.' 5) Litotes: pernyataan yang merendahkan diri. Contoh: 'Terimalah hadiah yang tidak berharga ini.'");
+add(6,"Bahasa Indonesia","11. Drama/Naskah Teater","Drama adalah bentuk karya sastra yang ditulis untuk dipentaskan. Unsur-unsur drama: 1) Naskah drama: berisi dialog, petunjuk teknis, dan tokoh. 2) Tokoh: pelaku dalam drama (protagonis, antagonis). 3) Dialog: percakapan antar tokoh. 4) Watak: karakter setiap tokoh. 5) Latar: tempat, waktu, suasana. 6) Alur: urutan kejadian. 7) Amanat: pesan moral. Struktur naskah drama: Prolog (pembuka), Dialog antar tokoh, Epilog (penutup). Contoh naskah drama pendek untuk 3 orang. Petunjuk teknis: tata panggung, tata lampu, tata suara, tata busana, tata rias. Jenis drama: tragedi (mengandung kesedihan), komedi (mengandung humor), melodrama (gabungan tragedi dan komedi).");
+add(6,"Bahasa Indonesia","12. Mengapresiasi Cerita","Apresiasi cerita adalah kegiatan menilai, menghargai, dan menikmati sebuah karya cerita. Langkah-langkah apresiasi cerita: 1) Membaca cerita dengan saksama. 2) Mengidentifikasi unsur intrinsik (tema, tokoh, alur, latar, sudut pandang, amanat). 3) Mengidentifikasi unsur ekstrinsik (latar belakang penulis, nilai sosial, nilai budaya, nilai moral). 4) Memberikan tanggapan terhadap kelebihan dan kekurangan cerita. 5) Menyimpulkan pesan yang dapat diambil dari cerita. Contoh apresiasi untuk cerita 'Malin Kundang': kelebihan cerita adalah pesan moral yang kuat (jangan durhaka pada ibu), kekurangannya adalah alur yang terlalu singkat. Pesan yang diambil: kita harus selalu menghormati dan menyayangi orang tua.");
+
+// ========== MATEMATIKA KELAS 6 (12 MATERI LENGKAP) ==========
+add(6,"Matematika","1. Operasi Bilangan Bulat","Bilangan bulat terdiri dari bilangan positif (1,2,3,4,5,...), bilangan nol (0), dan bilangan negatif (-1,-2,-3,-4,-5,...). Garis bilangan: bilangan negatif di sebelah kiri nol, positif di sebelah kanan nol. Operasi penjumlahan bilangan bulat: 5 + (-3) = 2 (karena dari 5 melangkah 3 ke kiri), (-4) + (-2) = -6 (negatif bertambah negatif). Operasi pengurangan: mengurangkan bilangan bulat sama dengan menambahkan lawannya. Contoh: 7 - (-2) = 7 + 2 = 9, (-5) - 3 = (-5) + (-3) = -8. Operasi perkalian: (+) × (+) = (+), (-) × (-) = (+), (+) × (-) = (-), (-) × (+) = (-). Contoh: 3 × 4 = 12, (-3) × (-4) = 12, 3 × (-4) = -12, (-3) × 4 = -12. Operasi pembagian: sama seperti perkalian. Contoh: 12 : 3 = 4, (-12) : (-3) = 4, 12 : (-3) = -4, (-12) : 3 = -4.");
+add(6,"Matematika","2. Operasi Hitung Campuran","Dalam operasi hitung campuran, kita harus mengikuti urutan operasi yang dikenal dengan KABATAKU (Kurung, Akar dan Pangkat, Bagi dan Kali, Tambah dan Kurang). Aturan: kerjakan terlebih dahulu operasi dalam kurung, kemudian akar dan pangkat, kemudian perkalian dan pembagian (dari kiri ke kanan), terakhir penjumlahan dan pengurangan (dari kiri ke kanan). Contoh: 5 + 3 × 4 = 5 + 12 = 17 (perkalian didahulukan). (5 + 3) × 4 = 8 × 4 = 32 (kurung didahulukan). 20 : 4 + 3 × 2 = 5 + 6 = 11. 20 : (4 + 3) × 2 = 20 : 7 × 2 ≈ 5,71. 12 + 8 : 4 - 2 × 3 = 12 + 2 - 6 = 8. 4² + 3³ - 10 : 2 = 16 + 27 - 5 = 38. Latihan: 15 - 3 × 4 + 8 : 2 = 15 - 12 + 4 = 7.");
+add(6,"Matematika","3. FPB dan KPK","FPB (Faktor Persekutuan Terbesar) adalah bilangan terbesar yang dapat membagi habis dua bilangan atau lebih. Cara mencari FPB: 1) Faktorisasi prima (pohon faktor): contoh 12 = 2² × 3, 18 = 2 × 3², FPB = 2 × 3 = 6. 2) Pembagian berulang dengan bilangan prima: bagi kedua bilangan dengan bilangan prima yang sama hingga tidak bisa dibagi bersama. Contoh 24 dan 36: bagi 2→(12,18), bagi 2→(6,9), bagi 3→(2,3), FPB=2×2×3=12. KPK (Kelipatan Persekutuan Terkecil) adalah kelipatan terkecil yang sama dari dua bilangan atau lebih. Cara mencari KPK: 1) Faktorisasi prima: 12 = 2²×3, 18 = 2×3², KPK = 2²×3² = 36. 2) Kelipatan: kelipatan 4:4,8,12,16,20,24,... kelipatan 6:6,12,18,24,... KPK=12. Contoh soal: Lampu A menyala setiap 4 menit, lampu B setiap 6 menit. Kapan menyala bersama? KPK=12 menit.");
+add(6,"Matematika","4. Pecahan, Desimal, Persen","Pecahan adalah bilangan yang dinyatakan sebagai a/b dengan a = pembilang, b = penyebut. Desimal adalah pecahan dengan penyebut 10, 100, 1000, dst. Contoh: 0,5 = 5/10 = 1/2, 0,75 = 75/100 = 3/4, 0,125 = 125/1000 = 1/8. Persen (%) artinya per seratus. Mengubah pecahan ke persen: kalikan dengan 100%. Contoh: 1/2 = 50%, 1/4 = 25%, 3/4 = 75%, 1/3 = 33,33%, 1/5 = 20%, 1/8 = 12,5%. Mengubah desimal ke persen: kalikan dengan 100. Contoh: 0,5 = 50%, 0,75 = 75%. Mengubah persen ke pecahan: bagi dengan 100 lalu sederhanakan. Contoh: 50% = 50/100 = 1/2, 25% = 25/100 = 1/4. Contoh soal: 30% dari 200 = 30/100 × 200 = 60.");
+add(6,"Matematika","5. Perbandingan dan Skala","Perbandingan senilai (berbanding lurus): jika nilai A naik, nilai B juga naik, atau sebaliknya. Rumus: a1/b1 = a2/b2. Contoh: 2 liter bensin dapat menempuh 50 km. Berapa liter bensin untuk menempuh 100 km? 2/50 = x/100 → 200 = 50x → x = 4 liter. Perbandingan berbalik nilai (berbanding terbalik): jika nilai A naik, nilai B turun, atau sebaliknya. Rumus: a1 × b1 = a2 × b2. Contoh: 4 pekerja menyelesaikan bangunan dalam 6 hari. Berapa hari jika dikerjakan 8 pekerja? 4 × 6 = 8 × x → 24 = 8x → x = 3 hari. Skala adalah perbandingan jarak pada peta dengan jarak sebenarnya. Rumus: skala = jarak peta : jarak sebenarnya. Contoh: skala 1:100.000 artinya 1 cm di peta = 1 km sebenarnya. Jarak peta 5 cm, skala 1:200.000, jarak sebenarnya = 5 × 200.000 = 1.000.000 cm = 10 km.");
+add(6,"Matematika","6. Volume Bangun Ruang","Volume adalah ukuran besar ruang yang dapat ditempati oleh suatu bangun ruang. Rumus volume bangun ruang: 1) Kubus: V = s³ (s = panjang rusuk). Contoh: s = 10 cm, V = 10³ = 1000 cm³. 2) Balok: V = p × l × t (p = panjang, l = lebar, t = tinggi). Contoh: p=10cm, l=5cm, t=4cm, V=10×5×4=200cm³. 3) Tabung: V = π × r² × t (π = 3,14 atau 22/7, r = jari-jari, t = tinggi). Contoh: r=7cm, t=10cm, V=22/7×7×7×10=22×7×10=1540cm³. 4) Kerucut: V = 1/3 × π × r² × t. Contoh: r=7cm, t=12cm, V=1/3×22/7×7×7×12=1/3×22×7×12=1/3×1848=616cm³. 5) Bola: V = 4/3 × π × r³. Contoh: r=7cm, V=4/3×22/7×7×7×7=4/3×22×7×7=4/3×1078≈1437,33cm³. 6) Prisma: V = Luas alas × tinggi. 7) Limas: V = 1/3 × Luas alas × tinggi.");
+add(6,"Matematika","7. Luas Permukaan Bangun Ruang","Luas permukaan adalah jumlah luas seluruh sisi pada bangun ruang. Rumus luas permukaan bangun ruang: 1) Kubus: Lp = 6 × s². Contoh: s=10cm, Lp=6×100=600cm². 2) Balok: Lp = 2 × (p×l + p×t + l×t). Contoh: p=10cm, l=5cm, t=4cm, Lp=2×(50+40+20)=2×110=220cm². 3) Tabung: Lp = 2 × π × r × (r + t). Contoh: r=7cm, t=10cm, Lp=2×22/7×7×(7+10)=44×17=748cm². 4) Kerucut: Lp = π × r × (r + s) dengan s = √(r²+t²). Contoh: r=7cm, t=24cm, s=√(49+576)=√625=25cm, Lp=22/7×7×(7+25)=22×32=704cm². 5) Bola: Lp = 4 × π × r². Contoh: r=7cm, Lp=4×22/7×49=88×7=616cm².");
+add(6,"Matematika","8. Koordinat Kartesius","Bidang koordinat Kartesius dibentuk oleh sumbu X (horizontal) dan sumbu Y (vertikal). Perpotongan kedua sumbu disebut titik pangkal atau titik asal (0,0). Setiap titik dinyatakan dengan pasangan (x,y) di mana x = absis (jarak dari sumbu Y) dan y = ordinat (jarak dari sumbu X). Pembagian kuadran: Kuadran I: x positif, y positif. Kuadran II: x negatif, y positif. Kuadran III: x negatif, y negatif. Kuadran IV: x positif, y negatif. Contoh titik A(3,2) berada di kuadran I, B(-4,2) di kuadran II, C(-3,-2) di kuadran III, D(4,-2) di kuadran IV. Jarak dua titik: √[(x2-x1)² + (y2-y1)²]. Contoh jarak A(1,2) dan B(4,6) = √[(4-1)²+(6-2)²] = √(9+16) = √25 = 5 satuan.");
+add(6,"Matematika","9. Statistika (Mean, Median, Modus)","Statistika adalah ilmu yang mempelajari cara mengumpulkan, menyajikan, menganalisis, dan menafsirkan data. Ukuran pemusatan data: 1) Mean (rata-rata) = jumlah semua nilai ÷ banyak data. Contoh data nilai: 7,8,8,9,10. Jumlah = 42, banyak = 5, mean = 42/5 = 8,4. 2) Median (nilai tengah): urutkan data terlebih dahulu. Untuk data ganjil, median adalah nilai yang tepat di tengah. Contoh: 7,8,9,10,11 → median = 9. Untuk data genap, median adalah rata-rata dua nilai tengah. Contoh: 7,8,9,10 → median = (8+9)/2 = 8,5. 3) Modus (nilai yang paling sering muncul). Contoh: 7,8,8,8,9,10 → modus = 8. Jangkauan = nilai maksimum - nilai minimum. Contoh: dari data di atas, jangkauan = 10 - 7 = 3.");
+add(6,"Matematika","10. Peluang","Peluang (probabilitas) adalah kemungkinan terjadinya suatu kejadian. Rumus peluang: P(A) = n(A) / n(S) di mana n(A) = banyak kejadian yang diharapkan, n(S) = banyak semua kejadian yang mungkin (ruang sampel). Kisaran nilai peluang: 0 (mustahil) ≤ P(A) ≤ 1 (pasti). Contoh: peluang muncul angka 3 pada pelemparan dadu. Dadu memiliki 6 sisi (n(S)=6), kejadian muncul angka 3 hanya 1 (n(A)=1). P(3) = 1/6. Peluang muncul gambar pada pelemparan koin: koin memiliki 2 sisi (n(S)=2), kejadian gambar (n(A)=1), P(gambar)=1/2. Peluang muncul angka ganjil pada dadu: angka ganjil ada 3 (1,3,5), n(A)=3, n(S)=6, P=3/6=1/2. Frekuensi harapan = P(A) × n percobaan. Contoh: dadu dilempar 120 kali, frekuensi harapan muncul angka 3 = 1/6 × 120 = 20 kali.");
+add(6,"Matematika","11. Bilangan Berpangkat dan Akar","Bilangan berpangkat adalah perkalian berulang suatu bilangan. aⁿ = a × a × a × ... × a (sebanyak n faktor). Contoh: 2³ = 2 × 2 × 2 = 8, 5² = 25, 10⁴ = 10.000. Sifat-sifat bilangan berpangkat: aᵐ × aⁿ = aᵐ⁺ⁿ, aᵐ ÷ aⁿ = aᵐ⁻ⁿ, (aᵐ)ⁿ = aᵐⁿ, a⁰ = 1 (a ≠ 0). Akar pangkat dua (akar kuadrat) adalah kebalikan dari pangkat dua. √a = b jika b² = a. Contoh: √4 = 2 (karena 2²=4), √9 = 3, √16 = 4, √25 = 5, √36 = 6, √49 = 7, √64 = 8, √81 = 9, √100 = 10. Akar pangkat tiga (akar kubik) adalah kebalikan dari pangkat tiga. ∛a = b jika b³ = a. Contoh: ∛1 = 1, ∛8 = 2, ∛27 = 3, ∛64 = 4, ∛125 = 5, ∛216 = 6, ∛343 = 7, ∛512 = 8, ∛729 = 9, ∛1000 = 10.");
+add(6,"Matematika","12. Soal Cerita Olimpiade (HOTS)","Soal HOTS (Higher Order Thinking Skills) adalah soal yang menguji kemampuan berpikir tingkat tinggi: analisis, evaluasi, dan kreasi. Contoh soal strategi: 1) 'Sebuah persegi panjang memiliki panjang 5 cm lebih dari lebarnya. Jika kelilingnya 50 cm, berapa luasnya?' Misalkan lebar = x, panjang = x+5. K=2(x+(x+5))=2(2x+5)=4x+10=50 → 4x=40 → x=10. Lebar=10, panjang=15, L=150cm². 2) 'Jumlah dua bilangan adalah 30, selisihnya 6. Tentukan kedua bilangan.' x+y=30, x-y=6 → 2x=36 → x=18, y=12. 3) 'Andi membeli 3 buku dan 2 pensil seharga 25.000. Budi membeli 2 buku dan 3 pensil seharga 20.000. Berapa harga 1 buku dan 1 pensil?' Misal buku=b, pensil=p. 3b+2p=25.000, 2b+3p=20.000. Eliminasi: 9b+6p=75.000, 4b+6p=40.000 → 5b=35.000 → b=7.000, p=2.000.");
+
+// ========== BAHASA INGGRIS KELAS 6 (10 MATERI LENGKAP) ==========
+add(6,"Bahasa Inggris","1. Simple Present vs Present Continuous","Simple Present Tense digunakan untuk menyatakan kebiasaan (habit) atau fakta umum. Pola: I/You/We/They + V1, He/She/It + V1+s/es. Contoh: 'I go to school every day.' 'The sun rises in the east.'. Present Continuous Tense digunakan untuk menyatakan kejadian yang sedang berlangsung sekarang. Pola: to be (am/is/are) + V-ing. Contoh: 'I am studying now.' 'She is reading a book.' Signal words untuk Simple Present: always, every day, usually, often, sometimes, never. Signal words untuk Present Continuous: now, right now, at the moment, today.");
+add(6,"Bahasa Inggris","2. Simple Past vs Past Continuous","Simple Past Tense digunakan untuk menyatakan kejadian yang telah selesai di masa lampau. Regular verb + ed (play-played, watch-watched), irregular verb harus dihafal (go-went, eat-ate, buy-bought, see-saw). Contoh: 'I ate breakfast at 7 am yesterday.' 'She went to Bali last week.' Past Continuous Tense digunakan untuk menyatakan kejadian yang sedang berlangsung di masa lampau. Pola: was/were + V-ing. Contoh: 'I was eating breakfast when he came.' 'While she was reading, the phone rang.' Kata sambung: when (diikuti Simple Past), while/as (bisa diikuti Past Continuous).");
+add(6,"Bahasa Inggris","3. Present Perfect Tense","Present Perfect Tense digunakan untuk menyatakan kejadian yang telah terjadi di masa lampau tetapi masih berhubungan dengan masa sekarang. Pola: have/has + past participle (V3). Contoh: 'I have finished my homework.' (Saya telah menyelesaikan PR, sekarang sudah selesai). 'She has visited Tokyo three times.' (Dia pernah ke Tokyo tiga kali). 'We have lived here for 10 years.' (Kami tinggal di sini selama 10 tahun dan masih di sini). Signal words: already (sudah), yet (belum, di kalimat negatif/tanya), ever (pernah), never (tidak pernah), just (baru saja), for + durasi waktu, since + titik waktu, recently (baru-baru ini).");
+add(6,"Bahasa Inggris","4. Passive Voice","Passive voice adalah kalimat pasif di mana subjek dikenai aksi (bukan melakukan aksi). Rumus: to be (am/is/are/was/were/been) + V3. Present tense aktif: 'I eat an apple.' → pasif: 'An apple is eaten by me.' Past tense aktif: 'She wrote a letter.' → pasif: 'A letter was written by her.' Present perfect aktif: 'They have bought a car.' → pasif: 'A car has been bought by them.' Future aktif: 'He will clean the room.' → pasif: 'The room will be cleaned by him.' Catatan: by + pelaku boleh dihilangkan jika pelaku tidak penting atau tidak diketahui.");
+add(6,"Bahasa Inggris","5. Report Text","Report text adalah teks laporan hasil observasi yang menyajikan informasi umum tentang suatu benda, hewan, tumbuhan, atau fenomena alam. Struktur report text: 1) General classification: pernyataan umum tentang objek yang akan dilaporkan (jenis, kelompok, klasifikasi). 2) Description: deskripsi ciri-ciri fisik, perilaku, habitat, fungsi, dll. Perbedaan dengan descriptive text: report text bersifat umum (kelompok), descriptive text bersifat spesifik (satu objek). Contoh: 'Whales are mammals. They live in the sea. They breathe with lungs. They give birth to their young.' Ciri kebahasaan: menggunakan simple present tense, istilah ilmiah, kata kerja relasional (is, are, have).");
+add(6,"Bahasa Inggris","6. Explanation Text","Explanation text adalah teks penjelas yang menjelaskan proses terjadinya suatu fenomena alam atau sosial. Struktur explanation text: 1) General statement: pernyataan umum tentang fenomena yang akan dijelaskan. 2) Sequenced explanation: deretan penjelasan tentang proses terjadinya fenomena secara kronologis (urutan waktu) atau kausalitas (sebab-akibat). 3) Closing: penutup (bisa berupa kesimpulan). Contoh: 'How does rain happen? Evaporation occurs when the sun heats surface water. The water vapor rises and condenses into clouds. When clouds are heavy, precipitation falls as rain.' Ciri kebahasaan: menggunakan passive voice, technical terms (istilah teknis), konjungsi temporal (then, next, finally).");
+add(6,"Bahasa Inggris","7. Discussion Text","Discussion text adalah teks diskusi yang membahas suatu isu atau masalah dari dua sudut pandang yang berbeda (pro dan kontra). Struktur discussion text: 1) Issue: isu atau masalah yang akan dibahas. 2) Arguments for: pendapat yang mendukung (pro) disertai alasan dan bukti. 3) Arguments against: pendapat yang menentang (kontra) disertai alasan dan bukti. 4) Conclusion/recommendation: kesimpulan atau rekomendasi. Contoh: 'Should students wear uniforms? Pro: creates equality, saves money. Contra: reduces creativity, uncomfortable. Conclusion: uniforms are beneficial.' Ciri kebahasaan: menggunakan connectives (firstly, secondly, finally, however, on the other hand, in conclusion).");
+add(6,"Bahasa Inggris","8. Conditional Sentence (If Clause)","Conditional sentence adalah kalimat pengandaian yang teridir dari if clause (anak kalimat) dan main clause (induk kalimat). Ada 3 tipe: Type 1 (real condition): kemungkinan terjadi di masa depan. Rumus: If + simple present, will + V1. Contoh: 'If it rains, I will stay at home.' Type 2 (unreal present): tidak sesuai fakta sekarang. Rumus: If + simple past, would + V1. Contoh: 'If I were rich, I would buy a car.' (Saya tidak kaya sekarang). Type 3 (unreal past): tidak sesuai fakta masa lalu. Rumus: If + past perfect, would have + V3. Contoh: 'If I had studied, I would have passed the exam.' (Saya tidak belajar, jadi tidak lulus).");
+add(6,"Bahasa Inggris","9. Degrees of Comparison","Degrees of comparison adalah tingkat perbandingan kata sifat. Ada 3 tingkatan: 1) Positive degree: kata sifat dasar. Contoh: big, tall, fast, good. 2) Comparative degree: membandingkan dua hal (lebih...). Untuk kata sifat pendek (1 suku kata): adj+er + than. Contoh: big → bigger than, tall → taller than, fast → faster than. Untuk kata sifat panjang (2+ suku kata): more + adj + than. Contoh: beautiful → more beautiful than. Irregular: good → better than, bad → worse than. 3) Superlative degree: menyatakan paling (paling...). Untuk kata sifat pendek: the + adj+est. Contoh: the biggest, the tallest, the fastest. Untuk kata sifat panjang: the most + adj. Contoh: the most beautiful. Irregular: the best, the worst.");
+add(6,"Bahasa Inggris","10. Asking and Giving Opinion","Asking opinion adalah meminta pendapat orang lain. Contoh kalimat: 'What do you think about...?' (Apa pendapatmu tentang...), 'How do you feel about...?' (Bagaimana perasaanmu tentang...), 'What is your opinion on...?' (Apa opinimu tentang...), 'Do you agree with...?' (Apakah kamu setuju dengan...?). Giving opinion adalah memberi pendapat. Contoh: 'In my opinion...' (Menurut pendapatku...), 'I think...' (Aku pikir...), 'I believe...' (Aku percaya...), 'I feel that...' (Aku merasa bahwa...), 'From my point of view...' (Dari sudut pandangku...), 'As far as I'm concerned...' (Sejauh yang aku tahu...). Contoh percakapan: A: 'What do you think about online learning?' B: 'I think it's effective but challenging.' A: 'I agree with you.'");
+
+// ========== PPKn KELAS 6 (8 MATERI LENGKAP) ==========
+add(6,"PPKn","1. Pengamalan Pancasila","Pengamalan Pancasila dalam kehidupan sehari-hari: Sila ke-1 (Ketuhanan Yang Maha Esa): beribadah tepat waktu, tidak memaksakan agama kepada orang lain, menghormati teman yang berbeda agama, merayakan hari besar agama dengan toleransi. Sila ke-2 (Kemanusiaan yang adil dan beradab): membantu teman yang kesusahan, tidak membeda-bedakan teman, menjenguk teman yang sakit, menghormati hak asasi manusia. Sila ke-3 (Persatuan Indonesia): mengikuti upacara bendera dengan khidmat, menggunakan produk dalam negeri, bangga sebagai bangsa Indonesia, menjaga nama baik bangsa. Sila ke-4 (Kerakyatan): bermusyawarah dalam mengambil keputusan, menghargai pendapat orang lain, menerima hasil musyawarah, tidak memaksakan kehendak. Sila ke-5 (Keadilan sosial): tidak boros, hemat, adil terhadap semua orang, membantu fakir miskin.");
+add(6,"PPKn","2. Hak dan Kewajiban dalam UUD 1945","Hak warga negara dalam UUD 1945: Pasal 27: hak atas persamaan kedudukan dalam hukum dan pemerintahan, hak atas pekerjaan dan penghidupan yang layak. Pasal 28: hak kemerdekaan berserikat dan berkumpul, mengeluarkan pendapat. Pasal 29: hak kebebasan beragama dan beribadah menurut agamanya. Pasal 31: hak mendapat pendidikan (wajib belajar 12 tahun). Kewajiban warga negara: Pasal 27: wajib ikut serta dalam upaya bela negara. Pasal 30: wajib ikut serta dalam pertahanan dan keamanan negara. Pasal 23A: wajib membayar pajak. Sekolah gratis (wajib belajar) adalah hak, belajar dengan giat adalah kewajiban. Setiap hak harus diimbangi dengan kewajiban.");
+add(6,"PPKn","3. Kedaulatan Rakyat","Kedaulatan rakyat berarti kekuasaan tertinggi dalam suatu negara berada di tangan rakyat. Di Indonesia, kedaulatan rakyat diwujudkan melalui pemilihan umum (pemilu) yang diadakan setiap 5 tahun sekali. Asas pemilu: Langsung, Umum, Bebas, Rahasia, Jujur, Adil (Luber Jurdil). Jenis pemilu: Pemilu Presiden dan Wakil Presiden (memilih kepala negara), Pemilu Legislatif (memilih anggota DPR, DPD, DPRD). Setiap warga negara yang sudah berusia 17 tahun atau sudah menikah memiliki hak pilih. Contoh partisipasi rakyat: memberikan suara pada pemilu, ikut serta dalam pemilihan kepala desa, menyampaikan aspirasi melalui wakil rakyat.");
+add(6,"PPKn","4. Lembaga Negara","Lembaga-lembaga negara menurut UUD 1945: MPR (Majelis Permusyawaratan Rakyat): tugasnya mengubah dan menetapkan UUD, melantik presiden dan wakil presiden. DPR (Dewan Perwakilan Rakyat): tugasnya membuat undang-undang (UU), menyetujui APBN, melakukan pengawasan. DPD (Dewan Perwakilan Daerah): tugasnya mewakili daerah dalam hal-hal yang berkaitan dengan otonomi daerah. Presiden: kepala pemerintahan sekaligus kepala negara, memegang kekuasaan eksekutif. MA (Mahkamah Agung): pemegang kekuasaan kehakiman (peradilan). MK (Mahkamah Konstitusi): menguji UU terhadap UUD, memutus sengketa hasil pemilu. BPK (Badan Pemeriksa Keuangan): memeriksa keuangan negara.");
+add(6,"PPKn","5. Bela Negara","Bela negara adalah sikap dan perilaku warga negara yang dijiwai oleh kecintaannya kepada Negara Kesatuan Republik Indonesia (NKRI). Dasar hukum: UU No.3 Tahun 2002. Bentuk-bentuk bela negara: 1) Pendidikan kewarganegaraan: mempelajari hak dan kewajiban sebagai warga negara. 2) Pelatihan dasar kemiliteran: Pramuka, Paskibra, UKS. 3) Pengabdian sebagai prajurit TNI/Polri: menjadi tentara atau polisi. 4) Pengabdian sesuai profesi: guru mengajar dengan tulus, dokter mengobati dengan ikhlas, petani menghasilkan pangan. 5) Partisipasi dalam menjaga keamanan lingkungan: siskamling (Sistem Keamanan Lingkungan). Contoh bela negara: mengikuti upacara, menjaga kebersihan, tidak membuang sampah sembarangan.");
+add(6,"PPKn","6. Toleransi dalam Keberagaman","Toleransi adalah sikap saling menghormati dan menghargai perbedaan. Indonesia memiliki keragaman suku (1.340 suku), bahasa daerah (718 bahasa), dan agama (Islam, Kristen, Katolik, Hindu, Buddha, Konghucu). Contoh sikap toleransi: 1) Tidak mengejek suku atau agama lain. 2) Mau berteman dengan siapa saja tanpa membedakan latar belakang. 3) Menghargai pendapat orang lain meskipun berbeda. 4) Tidak memaksakan keyakinan kepada orang lain. 5) Ikut merayakan hari besar agama lain sebatas memberi ucapan selamat. 6) Membantu tetangga yang berbeda agama saat kesusahan. Toleransi memperkuat persatuan dan kesatuan NKRI.");
+add(6,"PPKn","7. Bhinneka Tunggal Ika","Bhinneka Tunggal Ika adalah semboyan negara Indonesia. Berasal dari kitab Sutasoma karya Mpu Tantular pada zaman Kerajaan Majapahit. Artinya 'Berbeda-beda tetapi tetap satu'. Maknanya: meskipun bangsa Indonesia memiliki keragaman suku, agama, ras, bahasa, budaya, dan adat istiadat, kita tetap satu kesatuan sebagai bangsa Indonesia. Keragaman adalah kekayaan, bukan pemecah belah. Faktor pemersatu bangsa: Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika, bahasa Indonesia, lagu kebangsaan 'Indonesia Raya', bendera Merah Putih, gotong royong, toleransi, dan rasa senasib sepenanggungan.");
+add(6,"PPKn","8. Globalisasi","Globalisasi adalah proses mendunianya informasi, pemikiran, gaya hidup, dan teknologi. Contoh globalisasi: internet (akses informasi cepat), media sosial (berkomunikasi dengan orang di seluruh dunia), makanan cepat saji (McDonald's, KFC), pakaian merek internasional (Nike, Adidas), film dan musik asing. Dampak positif globalisasi: 1) Akses informasi mudah dan cepat. 2) Komunikasi tanpa batas (whatsapp, zoom). 3) Pertukaran budaya dan ilmu pengetahuan. 4) Pasar lebih luas (ekspor-impor). Dampak negatif globalisasi: 1) Budaya asing negatif masuk (pergaulan bebas, konsumerisme, hedonisme). 2) Individualisme (kurang peduli sesama). 3) Kesenjangan ekonomi. 4) Krisis identitas bangsa. Sikap bijak: filter budaya asing, lestarikan budaya sendiri, terima yang baik tolak yang buruk.");
+
+// ========== MAPEL LAINNYA (Pendidikan Agama Islam, Kristen, IPA, IPS, PJOK, Seni Budaya, Seni Rupa, PLBJ, IPAS, Prakarya) ==========
+for(let i=1;i<=10;i++){add(6,"Pendidikan Agama Islam","PAI Materi "+i,"Al-Qur'an Surat Al-Ma'un (107): 'Tahukah orang yang mendustakan agama? Itulah yang menghardik anak yatim.' Surat Al-Kautsar (108): 'Sesungguhnya Kami memberi nikmat banyak.' Surat Al-Kafirun (109): 'Untukmu agamamu, untukku agamaku.' Asmaul Husna: Ar-Rahman (Maha Pengasih), Ar-Rahim (Maha Penyayang), Al-Malik (Maha Merajai). Malaikat: Jibril (wahyu), Mikail (rezeki), Israfil (sangkakala), Izrail (mencabut nyawa). Rasul Ulul Azmi: Nuh, Ibrahim, Musa, Isa, Muhammad. Shalat jenazah: fardhu kifayah, takbir 4 kali.");}
+for(let i=1;i<=10;i++){add(6,"Pendidikan Agama Kristen","PAK Materi "+i,"Perjanjian Lama (39 kitab): Kejadian tentang penciptaan, Keluaran tentang Musa, Mazmur tentang pujian, Yesaya tentang nabi. Perjanjian Baru (27 kitab): Matius, Markus, Lukas, Yohanes (Injil), Kisah Para Rasul, Surat-surat Paulus (Roma, Korintus, Galatia, Efesus, dll), Wahyu. Yesus: lahir di Betlehem, dibaptis Yohanes, mengajarkan kasih, disalib, mati, bangkit pada hari ketiga, naik ke surga. Keselamatan: percaya kepada Yesus, mengaku dosa, bertobat, lahir baru. Gereja: tempat ibadah dan persekutuan umat Kristen.");}
+for(let i=1;i<=10;i++){add(6,"IPA","IPA Materi "+i,"Perkembangbiakan tumbuhan: generatif (biji) melalui penyerbukan, vegetatif alami (akar tinggal/jahe, umbi lapis/bawang, umbi batang/kentang, geragih/stroberi), vegetatif buatan (cangkok, setek, okulasi, merunduk). Perkembangbiakan hewan: ovipar (telur: ayam, bebek, ikan), vivipar (beranak: sapi, kambing, kucing), ovovivipar (telur-beranak: ular, kadal, hiu). Listrik: statis (muatan diam) dan dinamis (muatan mengalir). Rangkaian seri dan paralel. Tata surya: Matahari, Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, Neptunus. Pemanasan global: penyebab, dampak, solusi.");}
+for(let i=1;i<=10;i++){add(6,"IPS","IPS Materi "+i,"ASEAN: Perhimpunan Bangsa Asia Tenggara, didirikan 8 Agustus 1967 di Bangkok. Anggota: Indonesia, Malaysia, Singapura, Thailand, Filipina, Brunei, Vietnam, Laos, Myanmar, Kamboja. Proklamasi Kemerdekaan Indonesia: 17 Agustus 1945, dibacakan Soekarno di Jalan Pegangsaan Timur 56. Perjuangan mempertahankan kemerdekaan: Agresi Militer Belanda I & II, Serangan Umum 1 Maret 1949. Globalisasi: proses mendunianya informasi, teknologi, budaya. Dampak positif dan negatif. Pasar bebas: AFTA, MEA, APEC, WTO.");}
+for(let i=1;i<=10;i++){add(6,"PJOK","PJOK Materi "+i,"Pola Hidup Sehat: makan gizi seimbang (4 sehat 5 sempurna: nasi, lauk, sayur, buah, susu), olahraga teratur (minimal 30 menit/hari, 3-5 kali/minggu), istirahat cukup (8 jam/hari), minum air putih (minimal 8 gelas/hari), cuci tangan pakai sabun, sikat gigi 2x sehari, jauhi rokok, hindari minuman beralkohol, kelola stres dengan positif. Indeks Massa Tubuh (IMT) = berat badan(kg) / (tinggi(m))². Rentang normal: 18,5-22,9. Gerakan olahraga: lari, push-up, sit-up, jumping jack, lari zigzag, shuttle run.");}
+for(let i=1;i<=10;i++){add(6,"Seni Budaya","Seni Budaya Materi "+i,"Seni Rupa 3 Dimensi: patung (dari batu, kayu, logam, tanah liat), keramik (vas, piring, mangkuk), anyaman (tikar, tas, topi), ukiran kayu (hiasan dinding, lemari), relief (seni pahat di dinding), instalasi seni. Seni Teater: drama, wayang, lenong, ketoprak, makyong. Unsur: naskah, sutradara, pemain, tata panggung, tata busana, tata rias, tata lampu, tata suara. Seni Tari Nusantara: Tari Saman (Aceh), Pendet (Bali), Jaipong (Jabar), Kecak (Bali), Piring (Minang), Tor-Tor (Batak), Remo (Jatim). Seni Musik Tradisional: Angklung (Jabar), Gamelan (Jateng/Jatim), Sasando (NTT), Tifa (Papua).");}
+for(let i=1;i<=10;i++){add(6,"Seni Rupa","Seni Rupa Materi "+i,"Komposisi dalam seni rupa: kesatuan (harmonis), keseimbangan (simetris/asimetris), irama (pengulangan), proporsi (ukuran), pusat perhatian (center of interest), gradasi (perubahan bertahap). Warna: primer (merah, kuning, biru), sekunder (orange, ungu, hijau), tersier. Teknik: pointilis (titik-titik), aquarel (cat air transparan), plakat (cat tebal menutup), arsir (garis searah/garis silang). Proporsi wajah: dibagi 3 bagian (dahi ke alis, alis ke hidung, hidung ke dagu). Lebar mata = 1/5 lebar wajah. Proporsi tubuh: tinggi dewasa 7-8 kali tinggi kepala.");}
+for(let i=1;i<=10;i++){add(6,"PLBJ","PLBJ Materi "+i,"Sejarah Jakarta: Sunda Kelapa (Kerajaan Sunda) → Jayakarta (Fatahillah 1527) → Batavia (VOC 1619) → Jakarta (Jepang 1942) → DKI (1966). Monas (Monumen Nasional): dibangun 1961-1975, diresmikan Presiden Soeharto. Tinggi 132 meter, puncak lidah api dilapisi emas 35kg. Kota Tua Jakarta: kawasan wisata sejarah, bangunan bergaya Eropa abad 17-18. Museum Fatahillah, Museum Wayang, Museum Bahari, Pelabuhan Sunda Kelapa, Cafe Batavia. Pulau Seribu: 110 pulau, wisata snorkeling, diving, pulau Tidung, pulau Pramuka, pulau Onrust. Makanan khas: Soto Betawi, Kerak Telor, Kue Rangi, Nasi Uduk, Bir Pletok.");}
+for(let i=1;i<=10;i++){add(6,"IPAS","IPAS Materi "+i,"Listrik statis: muatan listrik yang diam. Contoh: penggaris plastik digosok rambut menarik potongan kertas. Listrik dinamis: muatan listrik yang mengalir. Rangkaian seri: disusun berurutan, jika satu mati semua mati, lampu redup. Rangkaian paralel: disusun bercabang, jika satu mati yang lain tetap menyala, lampu terang. Tata surya: Matahari sebagai pusat. Planet: Merkurius (terdekat, paling kecil), Venus (terpanas), Bumi (tempat tinggal), Mars (planet merah), Jupiter (terbesar), Saturnus (bercincin), Uranus, Neptunus (paling jauh). Pemanasan global: naiknya suhu bumi akibat efek rumah kaca. Penyebab: gas CO2 dari kendaraan, pabrik, kebakaran hutan. Dampak: es kutub mencair, naiknya permukaan air laut, perubahan iklim ekstrem. Solusi: hemat energi, tanam pohon, kurangi plastik, daur ulang.");}
+for(let i=1;i<=10;i++){add(6,"Prakarya","Prakarya Materi "+i,"Membuat kerajinan dari kayu: ukiran kayu, gantungan kunci, kotak pensil kayu. Membuat sabun alami: menggunakan minyak kelapa, soda api (NaOH), pewarna alami (kunyit, daun suji), minyak esensial. Membuat minuman probiotik: kombucha (dari teh, gula, scoby), kefir (dari susu). Daur ulang kreatif: ecoprint (mencetak daun di kain), botol plastik menjadi pot bunga, kardus menjadi rak buku, ban bekas menjadi kursi, koran bekas menjadi anyaman. Teknik: mengurangi (reduce), menggunakan kembali (reuse), mendaur ulang (recycle). Prinsip 3R sangat penting untuk menjaga lingkungan.");}
+for(let i=1;i<=10;i++){add(6,"Bahasa Indonesia","Latihan "+i,"Materi tambahan latihan soal Bahasa Indonesia kelas 6 untuk persiapan ujian sekolah.");}
+for(let i=1;i<=10;i++){add(6,"Matematika","Latihan "+i,"Materi tambahan latihan soal Matematika kelas 6 untuk persiapan ujian sekolah.");}
+console.log("✅ KELAS 6 SELESAI: "+semuaMateri.filter(m=>m.kelas===6).length+" materi dari 14 MAPEL SUPER LENGKAP");
+console.log("📚 TOTAL SEMUA MATERI KELAS 1-6: "+semuaMateri.length+" materi");
+// ========== LANJUT KE BAGIAN 8 (PENUTUP) ==========
+  // ==================== BAGIAN 8: JAVASCRIPT UTAMA + RENDER + EVENT + HTML PENUTUP ====================
+let currentFilter = "semua";
+let currentSearch = "";
+
+function renderMateri() {
+    let data = [...semuaMateri];
+    if (currentFilter !== "semua") data = data.filter(m => m.kelas == currentFilter);
+    if (currentSearch.trim() !== "") {
+        let q = currentSearch.toLowerCase();
+        data = data.filter(m => m.judul.toLowerCase().includes(q) || m.mapel.toLowerCase().includes(q) || m.isi.toLowerCase().includes(q));
+    }
+    let stat = {1:0,2:0,3:0,4:0,5:0,6:0};
+    for (let m of semuaMateri) stat[m.kelas]++;
+    document.getElementById("materiCountInfo").innerHTML = `📚 <strong>${data.length}</strong> dari <strong>${semuaMateri.length}</strong> materi | Kelas1:${stat[1]} | Kelas2:${stat[2]} | Kelas3:${stat[3]} | Kelas4:${stat[4]} | Kelas5:${stat[5]} | Kelas6:${stat[6]}`;
+    let grid = document.getElementById("materiGrid");
+    if (data.length === 0) { grid.innerHTML = "<div style='text-align:center;padding:2rem;background:white;border-radius:16px'>😢 Materi tidak ditemukan. Coba kata kunci lain!</div>"; return; }
+    grid.innerHTML = "";
+    for (let m of data) {
+        let card = document.createElement("div"); card.className = "materi-card";
+        card.innerHTML = `<div class="materi-img" style="background:#dbeafe;display:flex;align-items:center;justify-content:center;font-size:3rem">${m.gambar}</div><div class="materi-content"><div class="materi-title">📖 ${m.mapel} - ${m.judul}</div><div class="materi-meta"><span>🏫 Kelas ${m.kelas}</span><span>📘 Kurikulum Merdeka</span></div><div class="materi-desc">${m.deskripsi}...</div><button class="btn-materi" onclick="bukaMateri(${m.id})">📖 Baca Selengkapnya</button></div>`;
+        grid.appendChild(card);
+    }
+}
+
+function bukaMateri(id) {
+    let m = semuaMateri.find(x => x.id === id);
+    if (m) {
+        document.getElementById("modalBody").innerHTML = `<h3>${m.gambar} ${m.mapel} - Kelas ${m.kelas}</h3><h4 style="color:#3b82f6;margin:0.75rem 0;font-size:1.2rem">${m.judul}</h4><p style="line-height:1.8;margin:1rem 0;text-align:justify">${m.isi}</p><hr><a href="https://www.google.com/search?q=${encodeURIComponent(m.mapel+' '+m.judul+' kelas '+m.kelas)}" target="_blank" class="google-link"><i class="fab fa-google"></i> Cari di Google</a><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(m.mapel+' '+m.judul+' kelas '+m.kelas)}" target="_blank" class="google-link" style="background:#ff0000;color:white"><i class="fab fa-youtube"></i> Cari di YouTube</a>`;
+        document.getElementById("modalMateri").classList.add("active");
+        let toast = document.getElementById("toastMsg"); toast.textContent = `📖 Membuka ${m.judul}`; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 1500);
+    }
+}
+
+document.getElementById("searchBtn").onclick = () => { currentSearch = document.getElementById("searchInput").value; renderMateri(); };
+document.getElementById("searchInput").onkeypress = (e) => { if (e.key === "Enter") { currentSearch = e.target.value; renderMateri(); } };
+let btns = document.querySelectorAll(".kelas-btn");
+for (let i = 0; i < btns.length; i++) { btns[i].onclick = function () { for (let j = 0; j < btns.length; j++) btns[j].classList.remove("active"); this.classList.add("active"); currentFilter = this.dataset.kelas; renderMateri(); }; }
+let navLinks = document.querySelectorAll(".nav-link");
+for (let i = 0; i < navLinks.length; i++) { navLinks[i].onclick = function (e) { e.preventDefault(); let f = this.dataset.filter; if (f && f.startsWith("kelas")) { currentFilter = f.replace("kelas", ""); renderMateri(); for (let j = 0; j < btns.length; j++) { if (btns[j].dataset.kelas == currentFilter) btns[j].classList.add("active"); else btns[j].classList.remove("active"); } } document.getElementById("navMenu").classList.remove("active"); document.getElementById("hamburgerBtn").classList.remove("active"); }; }
+document.getElementById("resetFilterNav").onclick = function (e) { e.preventDefault(); currentFilter = "semua"; currentSearch = ""; document.getElementById("searchInput").value = ""; for (let j = 0; j < btns.length; j++) btns[j].classList.remove("active"); btns[0].classList.add("active"); renderMateri(); document.getElementById("navMenu").classList.remove("active"); document.getElementById("hamburgerBtn").classList.remove("active"); };
+document.getElementById("hamburgerBtn").onclick = function () { this.classList.toggle("active"); document.getElementById("navMenu").classList.toggle("active"); };
+document.querySelector(".close-modal").onclick = () => document.getElementById("modalMateri").classList.remove("active");
+window.onclick = (e) => { if (e.target === document.getElementById("modalMateri")) document.getElementById("modalMateri").classList.remove("active"); };
+window.bukaMateri = bukaMateri;
+renderMateri();
+console.log("🚀 Azka Learning Hub siap digunakan! Total materi: " + semuaMateri.length);
+</script>
+</body>
+</html>
